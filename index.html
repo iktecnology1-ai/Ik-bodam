@@ -42,7 +42,9 @@ input:focus,select:focus{border-color:var(--acc)}
 .bars{display:flex;gap:4px;height:22px;align-items:center;opacity:.25}
 .bars.live{opacity:1}
 .bars i{width:3px;height:6px;background:var(--acc);border-radius:2px}
-.bars.live i{animation:w .7s infinite ease-in-out}
+.bars.anim i{animation:w .7s infinite ease-in-out}
+.bars i{transition:height .08s}
+.ring{transition:transform .08s}
 .bars i:nth-child(2n){animation-delay:.15s}.bars i:nth-child(3n){animation-delay:.3s}
 @keyframes w{50%{height:22px}}
 .ask{display:flex;gap:8px;width:100%;max-width:560px}
@@ -104,6 +106,15 @@ nav button.on{color:var(--acc)}
 nav button.on::after{content:"";position:absolute;top:-6px;width:28px;height:3px;border-radius:2px;background:var(--acc)}
 #toast{position:fixed;white-space:normal;left:50%;bottom:90px;transform:translateX(-50%);background:#000d;border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
 #toast.on{opacity:1}
+.preview{display:none;align-items:center;gap:10px;padding:8px 12px 0;background:var(--bg)}
+.preview.on{display:flex}
+.preview img{height:64px;border-radius:8px;border:1px solid var(--line)}
+.preview button{background:var(--card2);border-radius:50%;width:28px;height:28px;font-weight:700}
+.mimg{display:block;max-width:220px;max-height:220px;border-radius:8px;margin-bottom:6px}
+.caret{display:inline-block;width:8px;height:15px;background:var(--acc);margin-left:2px;vertical-align:-2px;animation:bl .8s infinite}
+@keyframes bl{50%{opacity:0}}
+.mem{display:flex;gap:8px;align-items:center;background:var(--card2);border-radius:8px;padding:6px 10px;font-size:14px;color:var(--text)}
+.mem span{flex:1}
 </style>
 </head>
 <body>
@@ -114,6 +125,7 @@ nav button.on::after{content:"";position:absolute;top:-6px;width:28px;height:3px
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5z"/></symbol>
   <symbol id="i-del" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></symbol>
 </svg>
 
@@ -134,7 +146,7 @@ nav button.on::after{content:"";position:absolute;top:-6px;width:28px;height:3px
   <div class="quick">
     <button data-q="chat">Chat<small>Ask anything</small></button>
     <button data-q="code">Code<small>Write and fix</small></button>
-    <button data-q="write">Write<small>Notes, content</small></button>
+    <button data-q="image">Image<small>Ask about a photo</small></button>
   </div>
 </section>
 
@@ -146,7 +158,10 @@ nav button.on::after{content:"";position:absolute;top:-6px;width:28px;height:3px
     <button class="icon" id="newChat" title="New chat"><svg><use href="#i-plus"/></svg></button>
   </div>
   <div id="msgs"></div>
+  <div class="preview" id="preview"><img id="pvImg" alt=""><button id="pvX" title="Remove">x</button></div>
   <div class="bar">
+    <button class="icon" id="attach" aria-label="Add image"><svg><use href="#i-img"/></svg></button>
+    <input type="file" id="file" accept="image/*" hidden>
     <input id="cInput" placeholder="Message..." enterkeyhint="send">
     <button class="icon" id="cMic" aria-label="Voice"><svg><use href="#i-mic"/></svg></button>
     <button class="send" id="cSend" aria-label="Send"><svg><use href="#i-send"/></svg></button>
@@ -180,8 +195,16 @@ nav button.on::after{content:"";position:absolute;top:-6px;width:28px;height:3px
       <button class="btn" id="loadModels" style="margin:0;background:var(--card2);color:var(--text)">Refresh model list</button>
       <label>Custom model (optional)<input id="sCustom" placeholder="Any other Groq model id"></label>
     </div>
+    <div class="sec">MEMORY</div>
+    <div class="box">
+      <label>Your name<input id="sUser" placeholder="What should I call you?"></label>
+      <label class="sw">Remember things I tell you<input type="checkbox" id="sMem"></label>
+      <div id="memList" style="display:flex;flex-direction:column;gap:6px"></div>
+      <button class="btn red" id="clearMem" style="align-self:flex-start">Clear memory</button>
+    </div>
     <div class="sec">VOICE</div>
     <div class="box">
+      <label>Voice input<select id="sEngine"><option value="groq">Groq Whisper (smooth, no beep)</option><option value="browser">Browser speech</option></select></label>
       <label class="sw">Speak replies<input type="checkbox" id="sVoice"></label>
       <label>Voice<select id="sVoiceName"></select></label>
       <label>Speech speed: <span id="spdV"></span><input type="range" id="sSpeed" min="0.5" max="1.6" step="0.05"></label>
@@ -209,8 +232,9 @@ nav button.on::after{content:"";position:absolute;top:-6px;width:28px;height:3px
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
 };
+const API = 'https://api.groq.com/openai/v1';
 
 const PERS = {
   'Friendly': 'You are friendly and casual, with light humor.',
@@ -220,28 +244,31 @@ const PERS = {
   'Professional': 'You are professional and to the point.'
 };
 const LANGS = {
-  'Auto':    ['Reply in the same language the user writes in.', 'en-IN'],
-  'English': ['Always reply in English.', 'en-IN'],
-  'Hindi':   ['Always reply in Hindi.', 'hi-IN']
+  'Auto':    ['Reply in the same language the user writes in.', 'en-IN', ''],
+  'English': ['Always reply in English.', 'en-IN', 'en'],
+  'Hindi':   ['Always reply in Hindi.', 'hi-IN', 'hi']
 };
 const STYLE = { Short: 'Keep replies to 1-3 sentences.', Balanced: 'Keep replies short and clear.', Detailed: 'Give detailed replies.' };
-const DEF = { name: 'Bodam', pers: 'Friendly', lang: 'Auto', style: 'Balanced', key: '', model: '',
-              custom: '', voice: true, voiceName: '', speed: 1, auto: false };
+const DEF = { name: 'Bodam', pers: 'Friendly', lang: 'Auto', style: 'Balanced', key: '', model: '', custom: '',
+              voice: true, voiceName: '', speed: 1, auto: false, engine: 'groq', user: '', memOn: true };
 
 let S = { ...DEF, ...store.get('bodam_settings', {}) };
 if (!PERS[S.pers]) S.pers = DEF.pers;
 if (!LANGS[S.lang]) S.lang = DEF.lang;
 let history = store.get('bodam_history', []);
-let conv = null, busy = false;
+let memory = store.get('bodam_memory', []);
+let allModels = store.get('bodam_all_models', []);
+let conv = null, busy = false, pendingImg = null;
 
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2400); }
-function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function fmt(t) {
   return esc(t)
-    .replace(/```(\w*)\n?([\s\S]*?)```/g, (m, l, c) => '<pre>' + c.trim() + '</pre>')
+    .replace(/```(\w*)\n?([\s\S]*?)(```|$)/g, (m, l, c) => '<pre>' + c.trim() + '</pre>')
     .replace(/`([^`\n]+)`/g, '<code>$1</code>')
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 }
+function stripTags(t) { return t.replace(/\[\[(REMEMBER|FORGET):[^\]]*\]\]/gi, '').replace(/\[\[[^\]]*$/, '').trim(); }
 
 // ---------- navigation ----------
 function go(name) {
@@ -258,7 +285,7 @@ const GREETS = ['hi', 'hello', 'hey', 'hii', 'yo'];
 function localAnswer(text) {
   const l = text.toLowerCase().trim().replace(/[?!.=]+$/g, '').trim();
   const now = new Date();
-  if (GREETS.includes(l)) return `Hello! I am ${S.name}. How can I help you?`;
+  if (GREETS.includes(l)) return `Hello${S.user ? ' ' + S.user : ''}! I am ${S.name}. How can I help you?`;
   if (l === 'time' || /what time|current time|time now|tell me the time/.test(l))
     return `It is ${now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}.`;
   if (l === 'date' || /what is the date|today'?s date|what day is it/.test(l))
@@ -272,67 +299,147 @@ function localAnswer(text) {
   return null;
 }
 
-// ---------- Groq ----------
-function systemPrompt() {
-  return `Your name is ${S.name}. You are the AI assistant of IK Technology, created by Imran. ` +
-    `If asked who made you, say that. ${PERS[S.pers]} ${LANGS[S.lang][0]} ${STYLE[S.style]} ` +
-    `Do not use emojis. Put code inside markdown code blocks.`;
-}
-// ---------- Groq model discovery ----------
-const SKIP = /whisper|tts|guard|playai|orpheus|prompt-guard|safeguard|distil|embed|vision-preview/i;
+// ---------- Groq models ----------
+const SKIP = /whisper|tts|guard|playai|orpheus|safeguard|distil|embed|compound/i;
 const PREFER = [/gpt-oss-120b/, /llama-4-maverick/, /llama-3\.3-70b/, /kimi/, /qwen/, /llama-4-scout/, /gpt-oss-20b/, /llama/];
-async function fetchModels() {
-  const r = await fetch('https://api.groq.com/openai/v1/models', { headers: { 'Authorization': 'Bearer ' + S.key } });
+async function fetchAllModels() {
+  const r = await fetch(API + '/models', { headers: { 'Authorization': 'Bearer ' + S.key } });
   if (!r.ok) throw new Error(r.status === 401 ? 'Invalid API key. Check it in Settings.' : 'Could not load models (' + r.status + ').');
   const j = await r.json();
-  return (j.data || []).filter(m => m.active !== false && !SKIP.test(m.id)).map(m => m.id).sort();
+  allModels = (j.data || []).filter(m => m.active !== false).map(m => m.id).sort();
+  store.set('bodam_all_models', allModels);
+  return allModels;
 }
-function pickBest(ids) {
-  for (const p of PREFER) { const m = ids.find(id => p.test(id)); if (m) return m; }
-  return ids[0] || '';
-}
+const chatModels = ids => ids.filter(i => !SKIP.test(i));
+function pickBest(ids) { for (const p of PREFER) { const m = ids.find(id => p.test(id)); if (m) return m; } return ids[0] || ''; }
 async function ensureModel(force) {
   if (S.custom.trim()) return S.custom.trim();
   if (S.model && !force) return S.model;
-  const ids = await fetchModels();
-  store.set('bodam_models', ids);
-  const best = pickBest(ids);
+  const best = pickBest(chatModels(await fetchAllModels()));
   if (!best) throw new Error('No chat model available on your Groq account.');
   S.model = best; store.set('bodam_settings', S);
   return best;
 }
-async function askGroq(msgs, retried) {
-  if (!S.key) throw new Error('Add your Groq API key in Settings (free at console.groq.com/keys).');
-  const model = await ensureModel(false);
-  const body = {
-    model, temperature: 0.7,
-    messages: [{ role: 'system', content: systemPrompt() },
-      ...msgs.slice(-20).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }))]
-  };
-  let r;
-  try {
-    r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + S.key },
-      body: JSON.stringify(body)
-    });
-  } catch { throw new Error('Network error. Check your internet and try again.'); }
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    if (r.status === 401) throw new Error('Invalid API key. Check it in Settings.');
-    if (r.status === 429) throw new Error('Rate limit reached. Try again in a moment.');
-    if ((r.status === 404 || r.status === 400) && /model/i.test(j.error?.message || '') && !retried && !S.custom.trim()) {
-      S.model = ''; await ensureModel(true); return askGroq(msgs, true);
-    }
-    throw new Error(`Groq error ${r.status}: ${j.error?.message || r.statusText}`);
-  }
-  return (j.choices?.[0]?.message?.content || '...').trim();
+async function visionModel() {
+  if (!allModels.length) await fetchAllModels();
+  return allModels.find(i => /llama-4-scout/.test(i)) || allModels.find(i => /llama-4-maverick/.test(i)) ||
+         allModels.find(i => /vision|vl/i.test(i)) || '';
+}
+function whisperModel() {
+  return allModels.find(i => /whisper-large-v3-turbo/.test(i)) || allModels.find(i => /whisper/.test(i)) || 'whisper-large-v3-turbo';
 }
 
+// ---------- Groq chat (streaming) ----------
+function systemPrompt() {
+  let p = `Your name is ${S.name}. You are the AI assistant of IK Technology, created by Imran. ` +
+    `If asked who made you, say that. ${PERS[S.pers]} ${LANGS[S.lang][0]} ${STYLE[S.style]} ` +
+    `Do not use emojis. Put code inside markdown code blocks.`;
+  if (S.user) p += ` The user's name is ${S.user}.`;
+  if (S.memOn) {
+    if (memory.length) p += `\nThings you remember about the user:\n- ${memory.join('\n- ')}`;
+    p += `\nIf the user shares a lasting personal fact or preference (name, likes, goals, important people) or asks you to remember something, ` +
+         `add at the very end of your reply one line per fact: [[REMEMBER: short fact]]. ` +
+         `If the user asks you to forget something, add [[FORGET: the fact]]. Never mention these tags.`;
+  }
+  return p;
+}
+function buildMessages(msgs, img) {
+  const out = [{ role: 'system', content: systemPrompt() }];
+  const last = msgs.length - 1;
+  msgs.slice(-20).forEach((m, k, arr) => {
+    const role = m.role === 'user' ? 'user' : 'assistant';
+    if (img && k === arr.length - 1 && role === 'user') {
+      out.push({ role, content: [{ type: 'text', text: m.text }, { type: 'image_url', image_url: { url: img } }] });
+    } else {
+      out.push({ role, content: m.img ? m.text + ' [user shared an image earlier]' : m.text });
+    }
+  });
+  return out;
+}
+async function streamGroq(messages, model, onDelta) {
+  let r;
+  try {
+    r = await fetch(API + '/chat/completions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + S.key },
+      body: JSON.stringify({ model, messages, temperature: 0.7, stream: true })
+    });
+  } catch { throw new Error('Network error. Check your internet and try again.'); }
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    const e = new Error(j.error?.message || r.statusText); e.status = r.status; throw e;
+  }
+  const reader = r.body.getReader(), dec = new TextDecoder();
+  let buf = '', full = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    const lines = buf.split('\n'); buf = lines.pop();
+    for (const line of lines) {
+      const t = line.trim();
+      if (!t.startsWith('data:')) continue;
+      const d = t.slice(5).trim();
+      if (d === '[DONE]') continue;
+      try { const c = JSON.parse(d).choices?.[0]?.delta?.content; if (c) { full += c; onDelta(full); } } catch {}
+    }
+  }
+  return full.trim() || '...';
+}
+function friendly(e) {
+  if (e.status === 401) return 'Invalid API key. Check it in Settings.';
+  if (e.status === 429) return 'Rate limit reached. Try again in a moment.';
+  if (e.status === 413) return 'Image too large. Try a smaller one.';
+  return e.status ? `Groq error ${e.status}: ${e.message}` : e.message;
+}
+async function askGroq(msgs, img, onDelta, retried) {
+  if (!S.key) throw new Error('Add your Groq API key in Settings (free at console.groq.com/keys).');
+  let model;
+  if (img) {
+    model = await visionModel();
+    if (!model) throw new Error('No image model available on your Groq account right now.');
+  } else model = await ensureModel(false);
+  try {
+    return await streamGroq(buildMessages(msgs, img), model, onDelta);
+  } catch (e) {
+    if (!img && !retried && !S.custom.trim() && (e.status === 404 || e.status === 400) && /model/i.test(e.message)) {
+      S.model = ''; await ensureModel(true); return askGroq(msgs, img, onDelta, true);
+    }
+    throw new Error(friendly(e));
+  }
+}
+
+// ---------- memory ----------
+function applyMemoryTags(text) {
+  if (!S.memOn) return;
+  let changed = false;
+  for (const m of text.matchAll(/\[\[REMEMBER:\s*([^\]]+)\]\]/gi)) {
+    const f = m[1].trim();
+    if (f && !memory.some(x => x.toLowerCase() === f.toLowerCase())) { memory.push(f); changed = true; }
+  }
+  for (const m of text.matchAll(/\[\[FORGET:\s*([^\]]+)\]\]/gi)) {
+    const f = m[1].trim().toLowerCase(), n = memory.length;
+    memory = memory.filter(x => { const y = x.toLowerCase(); return !(y.includes(f) || f.includes(y)); });
+    if (memory.length !== n) changed = true;
+  }
+  if (changed) { memory = memory.slice(-60); store.set('bodam_memory', memory); toast('Memory updated'); }
+}
+function renderMemory() {
+  const L = $('memList');
+  L.innerHTML = memory.length ? '' : '<p class="note" style="margin:0">Nothing saved yet. Tell me things like "remember that I like cricket".</p>';
+  memory.forEach((f, i) => {
+    const d = document.createElement('div'); d.className = 'mem';
+    d.innerHTML = `<span>${esc(f)}</span><button class="del" title="Forget"><svg><use href="#i-del"/></svg></button>`;
+    d.querySelector('button').onclick = () => { memory.splice(i, 1); store.set('bodam_memory', memory); renderMemory(); };
+    L.appendChild(d);
+  });
+}
+$('clearMem').onclick = () => { if (confirm('Forget everything Bodam remembers about you?')) { memory = []; store.set('bodam_memory', []); renderMemory(); } };
+
 // ---------- chat ----------
-function addBubble(text, who, extra = '') {
+function addBubble(text, who, extra = '', img = '') {
   const d = document.createElement('div');
   d.className = `msg ${who} ${extra}`;
-  d.innerHTML = fmt(text);
+  d.innerHTML = (img ? `<img class="mimg" src="${img}" alt="">` : '') + fmt(text);
   if (who === 'bot' && !extra) addTools(d, text);
   $('msgs').appendChild(d); scrollDown();
   return d;
@@ -344,40 +451,52 @@ function addTools(d, text) {
   t.children[1].onclick = () => speak(text, true);
   d.appendChild(t);
 }
+function nearBottom() { const m = $('msgs'); return m.scrollHeight - m.scrollTop - m.clientHeight < 120; }
 function scrollDown() { requestAnimationFrame(() => { $('msgs').scrollTop = $('msgs').scrollHeight; }); }
 
 function newChat() {
   conv = { id: Date.now().toString(), title: 'New chat', time: Date.now(), messages: [] };
   $('msgs').innerHTML = '';
-  addBubble(`Hi, I am ${S.name}. What can I do for you?`, 'bot', 'hello');
+  addBubble(`Hi${S.user ? ' ' + S.user : ''}, I am ${S.name}. What can I do for you?`, 'bot', 'hello');
 }
 function saveConv() {
   if (!conv.messages.length) return;
   conv.title = (conv.messages.find(m => m.role === 'user')?.text || 'Chat').slice(0, 45);
   conv.time = Date.now();
   history = history.filter(h => h.id !== conv.id); history.push(conv);
-  store.set('bodam_history', history.slice(-100));
+  while (!store.set('bodam_history', history.slice(-60)) && history.length > 1) history.shift();
 }
 
 async function handle(text, spoken = false) {
-  text = text.replace(/\s+/g, ' ').trim();
-  if (!text) return;
+  text = (text || '').replace(/\s+/g, ' ').trim();
+  const img = pendingImg;
+  if (!text && !img) return;
   if (busy) return toast('Please wait, still replying...');
-  if (/^(clear|new chat|clear chat)$/i.test(text)) return newChat();
+  if (!img && /^(clear|new chat|clear chat)$/i.test(text)) return newChat();
+  if (img && !text) text = 'What is in this image?';
+  clearImage();
   go('chat');
-  conv.messages.push({ role: 'user', text }); addBubble(text, 'user'); saveConv();
+  const um = { role: 'user', text }; if (img) um.img = img.thumb;
+  conv.messages.push(um); addBubble(text, 'user', '', img?.thumb); saveConv();
 
-  const local = localAnswer(text);
+  const local = img ? null : localAnswer(text);
   if (local) return reply(local, spoken);
 
   busy = true; setThinking(true);
-  const typing = addBubble('', 'bot', 'typing');
-  typing.innerHTML = '<span></span><span></span><span></span>';
+  const bubble = addBubble('', 'bot', 'typing');
+  bubble.innerHTML = '<span></span><span></span><span></span>';
   try {
-    const ans = await askGroq(conv.messages);
-    typing.remove(); reply(ans, spoken);
+    const full = await askGroq(conv.messages, img?.full, part => {
+      const stick = nearBottom();
+      bubble.classList.remove('typing');
+      bubble.innerHTML = fmt(stripTags(part)) + '<i class="caret"></i>';
+      if (stick) scrollDown();
+    });
+    applyMemoryTags(full);
+    bubble.remove();
+    reply(stripTags(full) || '...', spoken);
   } catch (e) {
-    typing.remove(); addBubble(e.message, 'bot', 'err');
+    bubble.remove(); addBubble(e.message, 'bot', 'err');
   } finally { busy = false; setThinking(false); }
 }
 function reply(text, spoken) {
@@ -390,6 +509,35 @@ function setThinking(on) {
 }
 function statusText() { return S.key ? 'Online' : 'API key needed'; }
 
+// ---------- images ----------
+function loadImage(file, max) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      res(c.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => rej(new Error('Could not open this image.'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try {
+    pendingImg = { full: await loadImage(f, 1024), thumb: await loadImage(f, 320) };
+    $('pvImg').src = pendingImg.thumb; $('preview').classList.add('on');
+    go('chat'); $('cInput').placeholder = 'Ask about this image...'; $('cInput').focus();
+  } catch (err) { toast(err.message); }
+};
+function clearImage() { pendingImg = null; $('preview').classList.remove('on'); $('cInput').placeholder = 'Message...'; }
+$('pvX').onclick = clearImage;
+$('attach').onclick = () => $('file').click();
+
 // ---------- voice output ----------
 let voices = [];
 function loadVoices() {
@@ -401,41 +549,134 @@ function loadVoices() {
   sel.value = S.voiceName;
 }
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-
 function speak(text, force) {
   if (!('speechSynthesis' in window) || (!S.voice && !force)) return;
   speechSynthesis.cancel();
   const clean = text.replace(/```[\s\S]*?```/g, ' Code is shown on screen. ').replace(/[*#`_>|]/g, '').slice(0, 900);
   const u = new SpeechSynthesisUtterance(clean);
-  u.lang = LANGS[S.lang][1]; u.rate = S.speed;
+  u.lang = /[\u0900-\u097F]/.test(clean) ? 'hi-IN' : LANGS[S.lang][1]; u.rate = S.speed;
   const v = voices.find(v => v.name === S.voiceName) || voices.find(v => v.lang === u.lang);
   if (v) u.voice = v;
   speechSynthesis.speak(u);
 }
 
-// ---------- voice input ----------
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null, listening = false;
+// ---------- voice input: smooth recorder + Groq Whisper (no beep) ----------
+let listening = false, micStream = null, recorder = null, chunks = [], audioCtx = null, rafId = 0, heard = false, discard = false;
+const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+
 function listen() {
-  if (!SR) return toast('Voice input is not supported here. Use Chrome.');
-  if (listening) { rec.stop(); return; }
+  if (listening) return stopRecording(false);
+  if (busy) return toast('Please wait, still replying...');
+  if (S.engine === 'groq' && S.key && canRecord()) return startRecording();
+  browserListen();
+}
+async function startRecording() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  } catch { return toast('Allow microphone access in browser settings.'); }
+  const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+  recorder = new MediaRecorder(micStream, mime ? { mimeType: mime } : {});
+  chunks = []; heard = false; discard = false;
+  recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  recorder.onstop = onRecordStop;
+  recorder.start(250);
+  setListening(true);
+  watchLevel();
+}
+function watchLevel() {
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  audioCtx.resume?.();
+  const src = audioCtx.createMediaStreamSource(micStream);
+  const an = audioCtx.createAnalyser(); an.fftSize = 1024; src.connect(an);
+  const data = new Uint8Array(an.fftSize), bars = [...document.querySelectorAll('#bars i')];
+  const t0 = performance.now(); let lastLoud = t0, noise = 0, frames = 0, smooth = 0;
+  const loop = () => {
+    if (!listening) { src.disconnect(); return; }
+    an.getByteTimeDomainData(data);
+    let sum = 0; for (const v of data) { const x = (v - 128) / 128; sum += x * x; }
+    const rms = Math.sqrt(sum / data.length), now = performance.now();
+    if (now - t0 < 350) { noise += rms; frames++; }
+    const floor = frames ? noise / frames : 0.01, th = Math.max(0.018, floor * 2.2);
+    if (now - t0 > 350 && rms > th) { heard = true; lastLoud = now; }
+    smooth = smooth * 0.7 + Math.min(1, rms * 8) * 0.3;
+    $('ring').style.transform = `scale(${1 + smooth * 0.12})`;
+    bars.forEach((b, i) => b.style.height = (4 + smooth * 18 * (0.55 + 0.45 * Math.abs(Math.sin(now / 120 + i)))) + 'px');
+    if (heard && now - lastLoud > 1400) return stopRecording(false);
+    if (!heard && now - t0 > 8000) return stopRecording(true);
+    if (now - t0 > 60000) return stopRecording(false);
+    rafId = requestAnimationFrame(loop);
+  };
+  loop();
+}
+function stopRecording(cancel) {
+  if (!listening) return;
+  discard = cancel || !heard;
+  setListening(false);
+  cancelAnimationFrame(rafId);
+  $('ring').style.transform = '';
+  document.querySelectorAll('#bars i').forEach(b => b.style.height = '');
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+}
+async function onRecordStop() {
+  micStream?.getTracks().forEach(t => t.stop()); micStream = null;
+  if (discard || !chunks.length) { $('hint').textContent = 'Did not catch that. Tap to try again'; return; }
+  const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+  $('hint').textContent = 'Understanding...'; $('ring').classList.add('think');
+  try {
+    const text = await transcribe(blob);
+    $('ring').classList.remove('think'); $('hint').textContent = 'Tap to speak';
+    if (text) handle(text, true); else toast('Did not catch that. Try again.');
+  } catch (e) {
+    $('ring').classList.remove('think'); $('hint').textContent = 'Tap to speak'; toast(e.message);
+  }
+}
+async function transcribe(blob, retried) {
+  if (!allModels.length) { try { await fetchAllModels(); } catch {} }
+  const ext = /mp4/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm';
+  const fd = new FormData();
+  fd.append('file', blob, 'voice.' + ext);
+  fd.append('model', retried ? 'whisper-large-v3' : whisperModel());
+  fd.append('response_format', 'json');
+  fd.append('temperature', '0');
+  if (LANGS[S.lang][2]) fd.append('language', LANGS[S.lang][2]);
+  let r;
+  try { r = await fetch(API + '/audio/transcriptions', { method: 'POST', headers: { 'Authorization': 'Bearer ' + S.key }, body: fd }); }
+  catch { throw new Error('Network error while sending voice.'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    if (!retried && (r.status === 404 || r.status === 400) && /model/i.test(j.error?.message || '')) return transcribe(blob, true);
+    const e = new Error(j.error?.message || r.statusText); e.status = r.status; throw new Error(friendly(e));
+  }
+  return (j.text || '').trim();
+}
+
+// fallback: browser speech recognition
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function browserListen() {
+  if (!SR) return toast(S.key ? 'Voice input is not supported here. Use Chrome.' : 'Add your Groq API key in Settings for voice.');
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   rec = new SR();
   rec.lang = LANGS[S.lang][1]; rec.interimResults = true; rec.maxAlternatives = 1;
   let finalText = '';
-  rec.onstart = () => setListening(true);
+  rec.onstart = () => { setListening(true); $('bars').classList.add('anim'); };
   rec.onresult = e => {
     let t = ''; for (const r of e.results) t += r[0].transcript;
     $('hint').textContent = t || 'Listening...';
     if (e.results[e.results.length - 1].isFinal) finalText = t;
   };
   rec.onerror = e => toast(e.error === 'not-allowed' ? 'Allow microphone access in browser settings.' : 'Did not catch that. Try again.');
-  rec.onend = () => { setListening(false); if (finalText.trim()) handle(finalText, true); };
+  rec.onend = () => { setListening(false); $('bars').classList.remove('anim'); if (finalText.trim()) handle(finalText, true); };
   rec.start();
+  listening = 'browser';
 }
+const _stop = stopRecording;
+stopRecording = function (cancel) { if (listening === 'browser') { rec?.stop(); return; } _stop(cancel); };
+
 function setListening(on) {
   listening = on;
-  $('ring').classList.toggle('live', on); $('bars').classList.toggle('live', on); $('cMic').classList.toggle('live', on);
+  $('ring').classList.toggle('live', !!on); $('bars').classList.toggle('live', !!on); $('cMic').classList.toggle('live', !!on);
   $('hint').textContent = on ? 'Listening...' : 'Tap to speak';
 }
 
@@ -462,7 +703,7 @@ function renderHistory() {
 function openConv(id) {
   const c = history.find(h => h.id === id); if (!c) return;
   conv = c; $('msgs').innerHTML = '';
-  c.messages.forEach(m => addBubble(m.text, m.role === 'user' ? 'user' : 'bot'));
+  c.messages.forEach(m => addBubble(m.text, m.role === 'user' ? 'user' : 'bot', '', m.img));
   go('chat');
 }
 $('search').oninput = renderHistory;
@@ -473,28 +714,31 @@ $('clearAll').onclick = () => {
 // ---------- settings ----------
 $('sPers').innerHTML = Object.keys(PERS).map(k => `<option>${k}</option>`).join('');
 $('sLang').innerHTML = Object.keys(LANGS).map(k => `<option>${k}</option>`).join('');
-function loadSettingsForm() {
-  $('sName').value = S.name; $('sPers').value = S.pers; $('sLang').value = S.lang; $('sStyle').value = S.style;
-  $('sKey').value = S.key; fillModels(store.get('bodam_models', [])); $('sCustom').value = S.custom;
-  $('sVoice').checked = S.voice; $('sSpeed').value = S.speed; $('spdV').textContent = S.speed + 'x';
-  $('sAuto').checked = S.auto; loadVoices();
-}
 function fillModels(ids) {
+  ids = chatModels(ids);
   if (S.model && !ids.includes(S.model)) ids = [S.model, ...ids];
   $('sModel').innerHTML = '<option value="">Auto (best available)</option>' + ids.map(i => `<option value="${esc(i)}">${esc(i)}</option>`).join('');
   $('sModel').value = S.model;
 }
+function loadSettingsForm() {
+  $('sName').value = S.name; $('sPers').value = S.pers; $('sLang').value = S.lang; $('sStyle').value = S.style;
+  $('sKey').value = S.key; fillModels(allModels); $('sCustom').value = S.custom;
+  $('sVoice').checked = S.voice; $('sSpeed').value = S.speed; $('spdV').textContent = S.speed + 'x';
+  $('sAuto').checked = S.auto; $('sEngine').value = S.engine; $('sUser').value = S.user; $('sMem').checked = S.memOn;
+  loadVoices(); renderMemory();
+}
 $('loadModels').onclick = async () => {
   const k = $('sKey').value.trim(); if (!k) return toast('Enter your API key first');
   S.key = k;
-  try { const ids = await fetchModels(); store.set('bodam_models', ids); fillModels(ids); toast(ids.length + ' models loaded'); }
+  try { const ids = await fetchAllModels(); fillModels(ids); toast(chatModels(ids).length + ' models loaded'); }
   catch (e) { toast(e.message); }
 };
 $('sSpeed').oninput = e => $('spdV').textContent = e.target.value + 'x';
 $('save').onclick = () => {
   S = { ...S, name: $('sName').value.trim() || 'Bodam', pers: $('sPers').value, lang: $('sLang').value, style: $('sStyle').value,
         key: $('sKey').value.trim(), model: $('sModel').value, custom: $('sCustom').value, voice: $('sVoice').checked,
-        voiceName: $('sVoiceName').value, speed: +$('sSpeed').value, auto: $('sAuto').checked };
+        voiceName: $('sVoiceName').value, speed: +$('sSpeed').value, auto: $('sAuto').checked,
+        engine: $('sEngine').value, user: $('sUser').value.trim(), memOn: $('sMem').checked };
   store.set('bodam_settings', S); applyName(); toast('Saved');
 };
 function applyName() {
@@ -515,8 +759,9 @@ $('cInput').onkeydown = e => { if (e.key === 'Enter') sendFrom($('cInput')); };
 $('orb').onclick = listen; $('cMic').onclick = listen;
 $('newChat').onclick = newChat;
 document.querySelectorAll('.quick button').forEach(b => b.onclick = () => {
+  if (b.dataset.q === 'image') return $('file').click();
   go('chat');
-  $('cInput').value = { chat: '', code: 'Write code for: ', write: 'Write about: ' }[b.dataset.q];
+  $('cInput').value = { chat: '', code: 'Write code for: ' }[b.dataset.q];
   $('cInput').focus();
 });
 $('yr').textContent = new Date().getFullYear();
