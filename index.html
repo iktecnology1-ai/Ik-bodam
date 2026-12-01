@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>IK Bodam</title>
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{--bg:#070b14;--card:#0f1a2b;--card2:#16243a;--line:#213452;--acc:#22d3ee;--acc2:#38bdf8;--user:#0e7490;--text:#e8f1ff;--muted:#8aa0bf;--on:#34d399;--red:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;background:#03060c}
+body{height:100%;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:480px;margin:0 auto;position:relative}
+@media(min-width:481px){body{border-left:1px solid var(--line);border-right:1px solid var(--line);box-shadow:0 0 60px #000}}
+body{display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#0b1a2e 0%,var(--bg) 55%)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg{fill:currentColor}
+input,select{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:13px 14px;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--acc)}
+.screen{flex:1;display:none;flex-direction:column;overflow:hidden}
+.screen.on{display:flex}
+/* home */
+#home{align-items:center;padding:22px 16px 12px;text-align:center;position:relative}
+.brand{display:flex;align-items:center;gap:10px}
+.logoimg{height:46px;width:auto;display:block;filter:drop-shadow(0 0 8px #22d3ee88)}
+.logo{font-size:30px;font-weight:800;letter-spacing:4px}
+.logo span{color:var(--acc)}
+.tag{font-size:11px;letter-spacing:4px;color:var(--muted);margin-top:6px}
+.status{font-size:12px;color:var(--on);margin-top:10px;display:flex;align-items:center;gap:6px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status.off{color:#fbbf24}
+.core{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:240px}
+.ring{width:190px;height:190px;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,var(--acc),transparent 40%,var(--acc2) 60%,transparent 90%,var(--acc));position:relative}
+.ring.think{animation:spin 1.2s linear infinite}
+.btnmic{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#16304d,#09121f 70%);display:grid;place-items:center;box-shadow:inset 0 0 30px #22d3ee22}
+.btnmic svg{width:54px;height:54px;color:var(--acc)}
+.ring.live{animation:glow 1s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 12px #22d3ee22,0 0 60px #22d3ee66}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hint{font-size:18px;font-weight:600;min-height:26px;max-width:90%}
+.bars{display:flex;gap:4px;height:22px;align-items:center;opacity:.25}
+.bars.live{opacity:1}
+.bars i{width:3px;height:6px;background:var(--acc);border-radius:2px}
+.bars.anim i{animation:w .7s infinite ease-in-out}
+.bars i{transition:height .08s}
+.ring{transition:transform .08s}
+.bars i:nth-child(2n){animation-delay:.15s}.bars i:nth-child(3n){animation-delay:.3s}
+@keyframes w{50%{height:22px}}
+.ask{display:flex;gap:8px;width:100%;max-width:560px}
+.ask input{padding:15px 16px}
+.send{background:var(--acc);color:#04202a;border-radius:10px;width:54px;flex:none;display:grid;place-items:center}
+.send svg{width:22px;height:22px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:560px;margin-top:12px}
+.quick button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-weight:700;font-size:14px;border-top:2px solid var(--acc)}
+.quick small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:3px}
+/* chat */
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.top .logoimg{height:30px}
+.top .t{flex:1;min-width:0}
+.top b{font-size:17px;display:block}
+.top span{font-size:12px;color:var(--on)}
+.icon{width:42px;height:42px;border-radius:10px;background:var(--card2);flex:none;display:grid;place-items:center}
+.icon svg{width:22px;height:22px}
+#msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:11px 14px;border-radius:12px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
+.bot{align-self:flex-start;background:var(--card2);border-left:3px solid var(--acc)}
+.user{align-self:flex-end;background:var(--user)}
+.err{border-left-color:var(--red);background:#2a1418}
+.msg code{background:#0007;padding:1px 5px;border-radius:4px;font-family:monospace}
+.msg pre.fview{max-height:320px;overflow:auto}
+.msg pre{background:#000a;padding:10px;border-radius:8px;overflow-x:auto;margin:6px 0;font-family:monospace;font-size:13px;white-space:pre}
+.tools{display:flex;gap:6px;margin-top:8px}
+.tools button{color:var(--muted);padding:4px}
+.tools svg{width:17px;height:17px}
+.typing span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--acc);animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:.2}}
+.bar{display:flex;gap:8px;padding:10px 12px;background:var(--bg);border-top:1px solid var(--line)}
+.bar .icon{width:48px;height:48px}
+.bar .icon.live{background:var(--red)}
+.bar .send{width:48px}
+/* pages */
+.page{flex:1;overflow-y:auto;padding:20px 16px}
+.page h1{font-size:26px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.hitem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.hitem .x{flex:1;min-width:0;text-align:left}
+.hitem b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hitem small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.del{color:#f87171;padding:6px}.del svg{width:20px;height:20px}
+.empty{color:var(--muted);text-align:center;margin-top:40px}
+.sec{color:var(--acc);font-size:12px;letter-spacing:3px;font-weight:700;margin:22px 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.sw{flex-direction:row;justify-content:space-between;align-items:center;color:var(--text);font-size:15px}
+.sw input{width:auto;transform:scale(1.4);accent-color:var(--acc)}
+.btn{background:var(--acc);color:#04202a;border-radius:12px;padding:14px;font-weight:800;width:100%;margin-top:16px;letter-spacing:1px}
+.btn.red{background:var(--red);color:#fff;width:auto;padding:9px 14px;margin:0;font-size:14px}
+.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
+.note a{color:var(--acc2)}
+/* nav */
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;padding:8px 0;color:var(--muted);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--acc)}
+nav button.on::after{content:"";position:absolute;top:-6px;width:28px;height:3px;border-radius:2px;background:var(--acc)}
+#toast{position:fixed;white-space:normal;left:50%;bottom:90px;transform:translateX(-50%);background:#000d;border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+.vcam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.vcam.mirror{transform:scaleX(-1)}
+.voice>*:not(.vcam){position:relative;z-index:1}
+.voice.cam{background:#000}
+.voice.cam .vstage{z-index:2!important;order:10;margin-top:6px}
+.voice.cam .vstage canvas{width:96px!important;height:96px!important}
+.voice.cam .vstate{margin-top:auto!important}
+.voice.cam .vbtns{order:11}
+.voice.cam .vsub{display:none}
+.voice.cam .vstate{font-size:20px;margin-top:6px;text-shadow:0 1px 8px #000}
+.voice.cam .vline{background:#000a;border-radius:12px;padding:8px 12px;margin-top:8px;max-height:12vh}
+.voice.cam .vline:empty{display:none}
+.voice.cam .vbtns{margin-top:14px}
+.voice.cam .vname{text-shadow:0 1px 8px #000}
+.voice.cam .vround:not(.end){background:#000b;border-color:#ffffff33}
+.vround.on{background:#1d4ed8!important;border-color:#3b82f6!important}
+.vbtns{gap:18px!important}
+.vround{width:58px;height:58px}
+.vround.end{width:70px;height:70px}
+.shero{position:relative;padding:22px 0 8px;min-height:170px}
+.shero canvas{position:absolute;right:-18px;top:6px;opacity:.95}
+.shero-t{position:relative}
+.shero .logoimg{height:34px}
+.appcard,.guidecard,.linkcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(160deg,var(--card),#0a1220);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;color:var(--text);text-decoration:none}
+.appcard .x,.guidecard .x,.srow .x{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.appcard b{font-size:22px}
+.appcard small,.guidecard small,.srow small{color:var(--muted);font-size:13px}
+.linkcard{border-color:var(--acc);color:var(--acc);font-size:18px;font-weight:600}
+.linkcard span{flex:1}
+.linkcard svg{width:26px;height:26px}
+.guidecard{background:linear-gradient(160deg,#2a1014,#120a0f);border-color:#5b1d24}
+.guidecard b{font-size:17px}
+.play{width:56px;height:56px;border-radius:50%;background:#ef4444;display:grid;place-items:center;flex:none;color:#fff}
+.play svg{width:28px;height:28px}
+.chev{width:22px;height:22px;color:var(--muted);flex:none}
+.avatar{width:66px;height:66px;border-radius:50%;flex:none;border:2px solid var(--acc);background:radial-gradient(circle,#13213b,#070b14);overflow:hidden;display:grid;place-items:center}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar img.logo-av{width:80%;height:auto;object-fit:contain}
+.avatar.big{width:130px;height:130px;margin:0 auto}
+.pname{font-family:Georgia,"Times New Roman",serif;font-size:36px;margin-top:14px}
+.slist{background:linear-gradient(160deg,var(--card),#0a1220);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;color:var(--text);text-decoration:none;border-bottom:1px solid #ffffff0d}
+.srow:last-child{border-bottom:0}
+.srow b{font-size:16px;font-weight:600}
+.sic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(160deg,var(--acc),var(--user));color:#fff}
+.sic svg{width:24px;height:24px}
+.sic.red{background:linear-gradient(160deg,#ef4444,#7f1d1d)}
+.badge{font-style:normal;font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px;flex:none}
+.badge:empty{display:none}
+.badge.ok{background:#0f3d3a;color:#5eead4}
+.badge.warn{background:#3d2a10;color:#fbbf24}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.theme i{width:20px;height:20px;border-radius:50%}
+.theme.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.steps{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.step .num{width:32px;height:32px;border-radius:50%;background:var(--acc);color:#04202a;display:grid;place-items:center;font-weight:800;flex:none}
+.step b{font-size:16px}
+.step p{color:var(--muted);font-size:14px;line-height:1.5;margin:4px 0 10px}
+.step .pill{display:inline-block;color:var(--text);text-decoration:none}
+.menubtn{position:absolute;left:14px;top:14px;width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.menubtn svg{width:24px;height:24px}
+.phead{display:flex;align-items:center;gap:14px}
+.phead h1{margin:0}
+.back{width:48px;height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.back svg{width:24px;height:24px}
+.qsec{display:flex;align-items:center;gap:10px;margin:26px 4px 12px}
+.qsec svg{width:20px;height:20px;color:var(--acc)}
+.qsec b{letter-spacing:2px;font-size:13px;white-space:nowrap}
+#home .brand{margin-top:44px}
+.qsec span{margin-left:auto;color:var(--muted);font-size:12px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qcard{text-align:left;background:linear-gradient(160deg,var(--card),#0a1220);border:1px solid var(--line);border-radius:18px;padding:16px 14px 20px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.qcard:active{border-color:var(--acc)}
+.qcard b{font-size:16px;margin-top:10px}
+.qcard small{color:var(--muted);font-size:13px}
+.qic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#0e3a4a;border:1px solid #1f6a80;color:var(--acc)}
+.qic svg{width:24px;height:24px}
+.qic.pink{background:#3d1630;border-color:#7a2a5e;color:#f472b6}
+.ideabox{position:relative;margin-top:6px}
+.ideabox textarea{padding-right:58px}
+.ideabox .dmic{position:absolute;right:8px;bottom:12px}
+.ideabox .dmic.live{background:var(--red)}
+.chip.on{background:var(--acc);color:#04202a;border-color:var(--acc)}
+.skbox{min-height:280px;border:1px dashed var(--line);border-radius:14px;display:grid;place-items:center;overflow:hidden;background:#0a1220}
+.skbox canvas{max-width:100%;max-height:60vh;display:block}
+.orbbox{position:relative;width:210px;height:210px;transition:transform .08s}
+.orbbox canvas,.vstage canvas{display:block}
+.orbhit{position:absolute;inset:0;border-radius:50%}
+nav{overflow:visible;align-items:center}
+#home{padding-bottom:18px!important}
+.navorb{flex:0 0 58px!important;width:58px;height:58px;margin:-6px 4px 0;align-self:center;border-radius:50%;padding:0!important;background:radial-gradient(circle,#0d1b33,#060b16);border:1px solid #2b4a7a;box-shadow:0 0 18px #3b82f655,0 -2px 0 var(--card);display:grid!important;place-items:center}
+.navorb canvas{display:block}
+.voice{position:fixed;inset:0;max-width:480px;margin:0 auto;z-index:20;display:flex;flex-direction:column;align-items:center;padding:20px 22px calc(26px + env(safe-area-inset-bottom));text-align:center;
+ background:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 78% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 30%,#fff5,transparent),radial-gradient(1px 1px at 88% 44%,#fff7,transparent),radial-gradient(1px 1px at 8% 62%,#fff5,transparent),radial-gradient(1.5px 1.5px at 65% 70%,#fff4,transparent),radial-gradient(1px 1px at 25% 85%,#fff6,transparent),radial-gradient(1px 1px at 92% 80%,#fff5,transparent),linear-gradient(180deg,#0c1630 0%,#070d1d 45%,#04060c 100%)}
+.vtop{width:100%;display:flex;justify-content:space-between;align-items:center}
+.vname{font-family:Georgia,"Times New Roman",serif;font-size:34px;color:#eaf2ff}
+.vround{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#1b2a50,#0e1730);border:1px solid #2a3d6b;display:grid;place-items:center;color:#e6eeff}
+.vround svg{width:28px;height:28px}
+.vround.sm{width:48px;height:48px}.vround.sm svg{width:24px;height:24px}
+.vround.end{width:76px;height:76px;background:linear-gradient(180deg,#fb7185,#e11d48);border:0;box-shadow:0 0 30px #e11d4866;color:#fff}
+.vround.off{background:#3b0d12;border-color:#7f1d1d;color:#fca5a5}
+.vstage{position:relative;margin-top:7vh}
+.vstate{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:30px;margin-top:4vh;color:#f2f6ff}
+.vsub{color:#9fb0d4;font-size:14px;margin-top:8px}
+.vline{font-size:15px;line-height:1.5;margin-top:10px;max-height:14vh;overflow:hidden;color:#c7d7f5}
+.vline.you{color:var(--muted);font-size:13px;margin-top:14px}
+.vbtns{display:flex;justify-content:center;align-items:flex-start;gap:30px;margin-top:auto;width:100%}
+.vb{display:flex;flex-direction:column;align-items:center;gap:10px;color:#c7d2f0;font-size:15px}
+.vmini{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:15;display:flex;align-items:center;gap:8px;background:#0e1730ee;border:1px solid #2a3d6b;border-radius:30px;padding:4px 16px 4px 4px;font-size:14px;font-weight:600;box-shadow:0 6px 24px #000a}
+.hide{display:none!important}
+textarea{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;outline:none;resize:vertical}
+textarea:focus{border-color:var(--acc)}
+select.mini,input.mini{width:auto;padding:8px 10px;font-size:14px}
+input.mini{flex:1}
+.tabs{display:flex;gap:6px;padding:10px 16px 0;background:var(--bg)}
+.tabs.sub{padding:12px 0 8px}
+.tab{flex:1;padding:9px 0;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:14px}
+.tab.on{background:var(--acc);color:#04202a;border-color:var(--acc)}
+.dpage{display:none}.dpage.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 13px;font-size:13px}
+.row2{display:flex;gap:8px;align-items:center}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.dim,.btn.dim{opacity:.5}
+.viewer{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;height:52vh;min-height:300px}
+.viewer iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.viewer textarea{width:100%;height:100%;border:0;border-radius:0;background:#050912;color:#b9f6ff;font-family:monospace;font-size:12.5px;line-height:1.5;resize:none;white-space:pre;overflow:auto}
+.toolbar{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px}
+.errbar{display:flex;gap:10px;align-items:center;background:#2a1418;border:1px solid #7f1d1d;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px}
+.errbar span{flex:1;color:#fecaca;word-break:break-word}
+.info{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:12px;padding:12px 14px;margin-top:10px;white-space:pre-wrap;line-height:1.5;font-size:14px}
+.info pre{background:#000a;padding:10px;border-radius:8px;overflow-x:auto;white-space:pre;font-size:12.5px}
+.lesson{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.lesson .num{width:30px;height:30px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;font-weight:800;color:var(--acc);flex:none}
+.lesson.done .num{background:var(--acc);color:#04202a}
+.hd{display:block;font-size:16px;color:var(--acc);margin-top:4px}
+.lesson small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.fcard{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;white-space:normal}
+.fcard .fi{flex:none;width:40px;height:46px;border-radius:8px;background:linear-gradient(160deg,var(--acc),var(--acc2));color:#04121a;display:grid;place-items:center;font:700 10px/1 monospace;text-transform:uppercase}
+.fcard .fx{flex:1 1 140px;min-width:0}.fcard .fx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.fcard .fx small{color:var(--mut,#94a3b8);font-size:12px}
+.fcard .fb{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.fcard .fb button{flex:1}
+.fcard .fb button{background:#1e293b;border:1px solid var(--line);color:inherit;border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer}
+.fcard .fb button.dl{background:var(--acc);color:#04121a;border-color:transparent;font-weight:700}
+.fcard.wr .fi{animation:fpulse 1s infinite alternate}@keyframes fpulse{to{opacity:.45}}
+.msg.user .fcard{background:#0006}
+.pvfile{display:none;align-items:center;gap:8px;background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;max-width:70%}
+.pvfile.on{display:flex}.pvfile b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.preview{display:none;align-items:center;gap:10px;padding:8px 12px 0;background:var(--bg)}
+.preview.on{display:flex}
+.preview img{height:64px;border-radius:8px;border:1px solid var(--line)}
+.preview button{background:var(--card2);border-radius:50%;width:28px;height:28px;font-weight:700}
+.mimg{display:block;max-width:220px;max-height:220px;border-radius:8px;margin-bottom:6px}
+.caret{display:inline-block;width:8px;height:15px;background:var(--acc);margin-left:2px;vertical-align:-2px;animation:bl .8s infinite}
+@keyframes bl{50%{opacity:0}}
+.mem{display:flex;gap:8px;align-items:center;background:var(--card2);border-radius:8px;padding:6px 10px;font-size:14px;color:var(--text)}
+.mem span{flex:1}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5z"/></symbol>
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></symbol>
+</svg>
+
+<!-- HOME -->
+<section id="home" class="screen on">
+  <button class="menubtn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  <div class="brand"><img class="logoimg" src="data:image/png;base64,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" alt="IK Bodam logo"><div class="logo" id="hName">BOD<span>AM</span></div></div>
+  <div class="tag">IK TECHNOLOGY  /  AI ASSISTANT</div>
+  <div class="status" id="hStatus">Ready</div>
+  <div class="core">
+    <div class="orbbox" id="ring"><canvas id="homeOrb"></canvas><button class="orbhit" id="orb" aria-label="Talk to Bodam"></button></div>
+    <div class="hint" id="hint">Tap to talk</div>
+    <div class="bars hide" id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="ask">
+    <input id="hInput" placeholder="Type a message..." enterkeyhint="send">
+    <button class="send" id="hSend" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+  </div>
+  <div class="quick">
+    <button data-q="chat">Chat<small>Ask anything</small></button>
+    <button data-q="image">Image<small>Ask about a photo</small></button>
+    <button data-q="sketch">Sketch<small>Photo to drawing</small></button>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="screen">
+  <div class="top">
+    <img class="logoimg" src="data:image/png;base64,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" alt="">
+    <div class="t"><b id="cName">Bodam</b><span id="cStatus">Online</span></div>
+    <button class="icon" id="newChat" title="New chat"><svg><use href="#i-plus"/></svg></button>
+  </div>
+  <div id="msgs"></div>
+  <div class="preview" id="preview"><img id="pvImg" alt=""><div class="pvfile" id="pvFile"></div><button id="pvX" title="Remove">x</button></div>
+  <div class="bar">
+    <button class="icon" id="attach" aria-label="Add photo or file"><svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6z"/></svg></button>
+    <input type="file" id="file" hidden>
+    <input id="cInput" placeholder="Message..." enterkeyhint="send">
+    <button class="icon" id="cMic" aria-label="Voice"><svg><use href="#i-mic"/></svg></button>
+    <button class="send" id="cSend" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+  </div>
+</section>
+
+<!-- QUICK ACTIONS -->
+<section id="menu" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Quick actions</h1></div>
+    <p class="note" style="margin:6px 4px 0;font-size:14px">Tap one to start. Say it the way you would to a friend - Hindi, English or both.</p>
+    <div class="qsec"><svg><use href="#i-mic"/></svg><b>SAY IT TO START</b><span>Tap, then speak or type</span></div>
+    <div class="qgrid">
+      <button class="qcard" data-act="build"><i class="qic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a7.8 7.8 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.08 16zm2.95-8H5.08a8 8 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.03 8zM12 19.96A14 14 0 0 1 10.09 16h3.82A14 14 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a7.8 7.8 0 0 1 0 4z"/></svg></i><b>Build a website</b><small>"ek cafe ki website banao"</small></button>
+      <button class="qcard" data-act="sketch"><i class="qic pink"><svg viewBox="0 0 24 24"><path d="M7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2a4 4 0 0 0 4-4c0-1.66-1.34-3-3-3zm13.71-9.37-1.34-1.34a1 1 0 0 0-1.41 0L9 12.25 11.75 15l8.96-8.96a1 1 0 0 0 0-1.41z"/></svg></i><b>Sketch a photo</b><small>"drawing banao"</small></button>
+    </div>
+    <div class="qsec"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg><b>OPEN DIRECTLY</b><span>Jump straight in</span></div>
+    <div class="qgrid">
+      <button class="qcard" data-act="talk"><i class="qic"><svg><use href="#i-mic"/></svg></i><b>Talk to <span class="aname">Bodam</span></b><small>Start a voice conversation</small></button>
+      <button class="qcard" data-act="camera"><i class="qic"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg></i><b>Live camera</b><small>Show Bodam anything and talk</small></button>
+      <button class="qcard" data-act="apps"><i class="qic pink"><svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg></i><b>Upload &amp; share</b><small>GitHub, Instagram, YouTube</small></button>
+      <button class="qcard" data-act="photo"><i class="qic"><svg><use href="#i-img"/></svg></i><b>Ask about a photo</b><small>Bodam explains any image</small></button>
+      <button class="qcard" data-act="learn"><i class="qic"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg></i><b>Learn coding</b><small>Zero to pro lessons</small></button>
+      <button class="qcard" data-act="projects"><i class="qic"><svg viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8z"/></svg></i><b>My projects</b><small>Apps you have built</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- SKETCH -->
+<section id="sketch" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Sketch a photo</h1></div>
+    <p class="note" style="margin:6px 4px 14px;font-size:14px">Turn any photo into a hand-drawn sketch. Works offline, your photo never leaves your phone.</p>
+    <div class="chips" id="skStyles" style="margin:0 0 12px">
+      <button class="chip on" data-st="pencil">Pencil</button><button class="chip" data-st="charcoal">Charcoal</button><button class="chip" data-st="color">Color sketch</button><button class="chip" data-st="ink">Ink</button>
+    </div>
+    <div class="skbox" id="skBox"><button class="btn" id="skPick" style="margin:0;width:auto;padding:14px 22px">CHOOSE PHOTO</button><canvas id="skCanvas" class="hide"></canvas></div>
+    <div class="toolbar" id="skTools">
+      <button class="pill" id="skNew">New photo</button><button class="pill" id="skOrig">Hold to compare</button><button class="pill" id="skDown">Download</button><button class="pill" id="skAsk">Send to chat</button>
+    </div>
+    <input type="file" id="skFile" accept="image/*" hidden>
+  </div>
+</section>
+
+<!-- DEVELOPER -->
+<section id="dev" class="screen">
+  <div class="top">
+    <button class="back" data-back aria-label="Back" style="width:40px;height:40px"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button>
+    <div class="t"><b>Developer</b><span id="dStatus">Build websites and apps</span></div>
+    <select id="dLevel" class="mini"><option>Beginner</option><option>Intermediate</option><option>Pro</option></select>
+  </div>
+  <div class="tabs"><button class="tab on" data-dt="build">Build</button><button class="tab" data-dt="learn">Learn</button><button class="tab" data-dt="projects">Projects</button></div>
+
+  <div class="page dpage on" id="dt-build">
+    <div id="dStart">
+      <label>What do you want to build?</label><div class="ideabox"><textarea id="dIdea" rows="3" placeholder="Speak or type. Example: ek cafe ki website banao"></textarea><button class="icon dmic" id="dMic" aria-label="Speak"><svg><use href="#i-mic"/></svg></button></div>
+      <div class="chips" id="dChips"></div>
+      <button class="btn" id="dGen">BUILD IT</button>
+    </div>
+    <div id="dWork" class="hide">
+      <div class="row2">
+        <input id="dName" class="mini" placeholder="Project name">
+        <button class="pill" id="dNew">New</button>
+      </div>
+      <div class="tabs sub"><button class="tab on" data-v="preview">Preview</button><button class="tab" data-v="code">Code</button></div>
+      <div class="errbar hide" id="dErr"><span id="dErrT"></span><button class="pill" id="dFix">Fix it</button></div>
+      <div class="viewer">
+        <iframe id="dFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups" title="Preview"></iframe>
+        <textarea id="dCode" class="hide" spellcheck="false"></textarea>
+      </div>
+      <div class="toolbar">
+        <button class="pill" id="dRun">Run</button>
+        <button class="pill" id="dUndo">Undo</button>
+        <button class="pill" id="dCopy">Copy</button>
+        <button class="pill" id="dDown">Download</button>
+        <button class="pill" id="dFull">Full screen</button>
+        <button class="pill" id="dExplain">Explain</button>
+      </div>
+      <div class="info hide" id="dInfo"></div>
+      <div class="bar" style="padding:10px 0 0;border:0">
+        <input id="dEdit" placeholder="Describe a change... (e.g. add a login page)" enterkeyhint="send">
+        <button class="send" id="dEditGo" aria-label="Apply"><svg><use href="#i-send"/></svg></button>
+      </div>
+      <p class="note">To put it online: download the file, rename it to index.html and upload it to a GitHub repo with Pages turned on.</p>
+    </div>
+  </div>
+
+  <div class="page dpage" id="dt-learn">
+    <p class="note" style="margin-top:0">Follow these steps from zero to pro. Each lesson explains one topic and gives a working example you can open in Build.</p>
+    <div class="info hide" id="lInfo" style="margin:0 0 10px"></div>
+    <button class="btn hide" id="lOpen" style="margin:0 0 14px">OPEN EXAMPLE IN BUILD</button>
+    <div id="lList"></div>
+  </div>
+
+  <div class="page dpage" id="dt-projects">
+    <div id="pList"></div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="screen">
+  <div class="page">
+    <div class="head"><h1>History</h1><button class="btn red" id="clearAll">Clear all</button></div>
+    <input id="search" placeholder="Search chats" style="margin-bottom:14px">
+    <div id="hList"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="screen">
+  <div class="page" style="padding-top:0">
+    <div class="shero">
+      <canvas id="setOrb"></canvas>
+      <div class="shero-t">
+        <div class="brand" style="justify-content:flex-start"><img class="logoimg" src="data:image/png;base64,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" alt=""><div class="logo" style="font-size:22px">BOD<span>AM</span></div></div>
+        <h1 style="font-size:34px;margin-top:6px">Settings</h1>
+        <p class="note" style="margin:2px 0 0;font-size:14px">Customize your AI experience</p>
+      </div>
+    </div>
+
+    <button class="appcard" data-open="sp-profile">
+      <span class="avatar" id="avSmall"></span>
+      <span class="x"><b id="pcName">Bodam</b><small>Your Personal AI Assistant</small><small>v1.0 &middot; IK Technology</small><small style="color:var(--text)">Made in India</small></span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg>
+    </button>
+
+    <a class="linkcard" href="https://github.com/iktecnology1-ai/Ik-bodam" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><use href="#i-send"/></svg><span>Project on GitHub</span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg>
+    </a>
+    <button class="guidecard" data-open="sp-guide">
+      <i class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>
+      <span class="x"><b>Setup guide</b><small>API key, microphone and voice setup, step by step</small></span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg>
+    </button>
+
+    <div class="qsec"><svg viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"/></svg><b>AI SETTINGS</b><span>Configure your AI assistant</span></div>
+    <div class="slist">
+      <button class="srow" data-open="sp-conn"><i class="sic"><svg viewBox="0 0 24 24"><path d="M12.65 10A6 6 0 1 0 12.65 14H17v4h4v-4h2v-4zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg></i><span class="x"><b>Connections</b><small>Groq API key and model</small></span><em class="badge" id="bConn">Ready</em><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+      <button class="srow" data-open="sp-apps"><i class="sic"><svg viewBox="0 0 24 24"><path d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8zm9-6h-4v1.9h4a3.1 3.1 0 0 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"/></svg></i><span class="x"><b>Connected apps</b><small id="sumApps">GitHub, Instagram, YouTube</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+      <button class="srow" data-open="sp-voice"><i class="sic"><svg viewBox="0 0 24 24"><path d="M9 13c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm6.08-7.95c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"/></svg></i><span class="x"><b>Voice &amp; language</b><small id="sumVoice"></small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+      <button class="srow" data-open="sp-chats"><i class="sic"><svg viewBox="0 0 24 24"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg></i><span class="x"><b>Chats &amp; memory</b><small id="sumChats"></small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+    </div>
+
+    <div class="qsec"><svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58-1.92-3.32-2.39.96a7 7 0 0 0-1.62-.94L14.88 3.5h-3.84l-.36 2.68a7 7 0 0 0-1.62.94l-2.39-.96-1.92 3.32 2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58 1.92 3.32 2.39-.96c.5.38 1.04.7 1.62.94l.36 2.68h3.84l.36-2.68a7 7 0 0 0 1.62-.94l2.39.96 1.92-3.32zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg><b>APP SETTINGS</b><span>Appearance and behavior</span></div>
+    <div class="slist">
+      <button class="srow" data-open="sp-look"><i class="sic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></i><span class="x"><b>Look &amp; feel</b><small id="sumLook"></small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+      <button class="srow" data-open="sp-perm"><i class="sic"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11z"/></svg></i><span class="x"><b>Permissions</b><small>Microphone and app install</small></span><em class="badge" id="bMic"></em><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+    </div>
+
+    <div class="qsec"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg><b>ABOUT</b><span>App information and support</span></div>
+    <div class="slist">
+      <button class="srow" data-open="sp-privacy"><i class="sic"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm1 16h-2v-6h2zm0-8h-2V7h2z"/></svg></i><span class="x"><b>Privacy &amp; data</b><small>Your data stays on this phone</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+    </div>
+    <p class="note" style="text-align:center;margin-top:18px">&copy; <span id="yr"></span> IK Technology. IK Bodam. All rights reserved.</p>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="sp-profile" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Profile</h1></div>
+    <div style="text-align:center;margin-top:20px">
+      <button class="avatar big" id="avBig" aria-label="Change photo"></button>
+      <div class="pname" id="pName">You</div>
+      <div class="row2" style="justify-content:center;margin-top:6px"><button class="pill" id="avPick">Change photo</button><button class="pill" id="avReset">Remove photo</button></div>
+      <input type="file" id="avFile" accept="image/*" hidden>
+    </div>
+    <div class="qsec"><b>YOU</b></div>
+    <div class="box"><label>Your name<input id="sUser" placeholder="What should I call you?"></label></div>
+    <div class="slist" style="margin-top:10px"><button class="srow" data-open="sp-privacy"><i class="sic"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm1 16h-2v-6h2zm0-8h-2V7h2z"/></svg></i><span class="x"><b>Privacy controls</b></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button></div>
+    <div class="qsec"><b>YOUR ASSISTANT</b></div>
+    <div class="box">
+      <label>Name<input id="sName"></label>
+      <label>Personality<select id="sPers"></select></label>
+      <label>Reply language<select id="sLang"></select></label>
+      <label>Reply length<select id="sStyle"><option>Short</option><option>Balanced</option><option>Detailed</option></select></label>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECTIONS -->
+<section id="sp-conn" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Connections</h1></div>
+    <p class="note" style="margin:10px 4px 14px;font-size:14px">Bodam uses Groq for chat, voice and images. Get a free key at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.</p>
+    <div class="box">
+      <label>Groq API key<input id="sKey" type="password" placeholder="gsk_..." autocomplete="off"></label>
+      <button class="btn" id="testKey" style="margin:0">TEST CONNECTION</button>
+      <label>Chat model<select id="sModel"><option value="">Auto (best available)</option></select></label>
+      <button class="pill" id="loadModels" style="align-self:flex-start">Refresh model list</button>
+      <label>Custom model (optional)<input id="sCustom" placeholder="Any other Groq model id"></label>
+    </div>
+    <p class="note">Your key is stored only in this browser. It is never uploaded to GitHub.</p>
+  </div>
+</section>
+
+<!-- VOICE -->
+<section id="sp-voice" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Voice &amp; language</h1></div>
+    <div class="qsec"><b>HOW IT LISTENS</b></div>
+    <div class="box">
+      <label>Voice input<select id="sEngine"><option value="groq">Groq Whisper (smooth, no beep)</option><option value="browser">Browser speech</option></select></label>
+      <label class="sw">Listen when the app opens<input type="checkbox" id="sAuto"></label>
+    </div>
+    <div class="qsec"><b>HOW IT SOUNDS</b></div>
+    <div class="box">
+      <label class="sw">Speak replies<input type="checkbox" id="sVoice"></label>
+      <label>Voice type<select id="sVtype"><option value="female">Female</option><option value="male">Male</option><option value="deep">Deep (heavy male)</option><option value="auto">Phone default</option></select></label>
+      <label class="sw">HD voice from Groq (English replies only)<input type="checkbox" id="sHd"></label>
+      <p class="note" style="margin:0">HD voice sounds like a real person but reads English only. Turn it off for Hindi or Hinglish replies.</p>
+      <label>Phone voice (advanced)<select id="sVoiceName"></select></label>
+      <label>Speech speed: <span id="spdV"></span><input type="range" id="sSpeed" min="0.5" max="1.6" step="0.05"></label>
+      <button class="pill" id="testVoice" style="align-self:flex-start">Test voice</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHATS & MEMORY -->
+<section id="sp-chats" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Chats &amp; memory</h1></div>
+    <div class="qsec"><b>MEMORY</b></div>
+    <div class="box">
+      <label class="sw">Remember things I tell you<input type="checkbox" id="sMem"></label>
+      <div id="memList" style="display:flex;flex-direction:column;gap:6px"></div>
+      <button class="btn red" id="clearMem" style="align-self:flex-start">Clear memory</button>
+    </div>
+    <div class="qsec"><b>CHATS</b></div>
+    <div class="slist">
+      <button class="srow" id="openHist"><span class="x"><b>Open chat history</b><small id="sumChats2"></small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+      <button class="srow" id="exportChats"><span class="x"><b>Export chats</b><small>Download all chats as a text file</small></span></button>
+      <button class="srow" id="clearChats"><span class="x"><b style="color:#f87171">Delete all chats</b></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- LOOK & FEEL -->
+<section id="sp-look" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Look &amp; feel</h1></div>
+    <div class="qsec"><b>ACCENT COLOR</b></div>
+    <div class="themes" id="themes"></div>
+    <div class="qsec"><b>ORB</b></div>
+    <div class="box">
+      <label>Orb style<select id="sOrb"><option value="rings">Classic rings</option><option value="calm">Calm (fewer rings)</option><option value="energy">Energy (more rings)</option></select></label>
+      <div style="display:grid;place-items:center"><canvas id="lookOrb"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- PERMISSIONS -->
+<section id="sp-perm" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Permissions</h1></div>
+    <p class="note" style="margin:10px 4px 14px;font-size:14px">What Bodam can use on this phone.</p>
+    <div class="slist">
+      <button class="srow" id="permMic"><i class="sic"><svg><use href="#i-mic"/></svg></i><span class="x"><b>Microphone</b><small id="micState">Checking...</small></span><em class="badge" id="micBadge"></em></button>
+      <button class="srow" id="permInstall"><i class="sic"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z"/></svg></i><span class="x"><b>Install as app</b><small id="installState">Add Bodam to your home screen</small></span></button>
+    </div>
+    <p class="note">If the microphone is blocked: tap the lock icon next to the address in Chrome, open Permissions and allow Microphone.</p>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section id="sp-privacy" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Privacy &amp; data</h1></div>
+    <p class="note" style="margin:10px 4px 14px;font-size:14px;line-height:1.6">Your key, chats, memory, projects and settings stay in this browser on your phone. Bodam has no server and no account. Messages, voice clips and images you send go to Groq only to get a reply.</p>
+    <div class="slist">
+      <button class="srow" id="whatStored"><i class="sic"><svg viewBox="0 0 24 24"><path d="M2 20h20v-4H2zm2-3h2v2H4zM2 4v4h20V4zm4 3H4V5h2zm-4 7h20v-4H2zm2-3h2v2H4z"/></svg></i><span class="x"><b>What Bodam stores</b><small>Where your data lives</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+      <div class="info hide" id="storedInfo" style="margin:0 12px 12px"></div>
+      <a class="srow" href="https://groq.com/privacy-policy/" target="_blank" rel="noopener"><i class="sic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></i><span class="x"><b>Groq privacy policy</b><small>How Groq handles requests</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"/></svg></a>
+      <button class="srow" data-open="sp-perm"><i class="sic"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0z"/></svg></i><span class="x"><b>Permissions</b><small>What Bodam can use on this phone</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+    </div>
+    <div class="qsec"><b>RESET</b></div>
+    <div class="slist">
+      <button class="srow" id="clearAllData"><i class="sic red"><svg><use href="#i-del"/></svg></i><span class="x"><b>Clear all app data</b><small>Erases everything Bodam stored here and restarts it</small></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- SETUP GUIDE -->
+<!-- CONNECTED APPS -->
+<section id="sp-apps" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Connected apps</h1></div>
+    <div class="qsec"><b>GITHUB</b><span id="ghState">Not connected</span></div>
+    <div class="box">
+      <label>GitHub token<input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off"></label>
+      <p class="note" style="margin:0">Make one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/tokens</a>. Choose your repo and give <b>Contents: Read and write</b>.</p>
+      <button class="btn" id="ghConnect" style="margin:0">CONNECT GITHUB</button>
+      <div id="ghBox" class="hide" style="display:flex;flex-direction:column;gap:10px">
+        <label>Repository<select id="ghRepo"></select></label>
+        <label>Folder (optional)<input id="ghPath" placeholder="for example: images"></label>
+        <label>Commit message<input id="ghMsg" placeholder="Upload from IK Bodam"></label>
+        <button class="btn" id="ghPick" style="margin:0">CHOOSE FILES AND UPLOAD</button>
+        <button class="pill" id="ghOut" style="align-self:flex-start">Disconnect</button>
+        <div id="ghLog" class="note" style="margin:0;white-space:pre-wrap"></div>
+      </div>
+      <input type="file" id="ghFile" multiple hidden>
+    </div>
+    <div class="qsec"><b>INSTAGRAM AND YOUTUBE</b><span>Post a video or photo</span></div>
+    <div class="box">
+      <button class="btn" id="shPick" style="margin:0">CHOOSE VIDEO OR PHOTO</button>
+      <div id="shInfo" class="note" style="margin:0"></div>
+      <label>What is it about?<input id="shIdea" placeholder="for example: my new car racing game trailer"></label>
+      <button class="pill" id="shAi" style="align-self:flex-start">Write caption with AI</button>
+      <label>Caption and hashtags<textarea id="shCap" rows="5" placeholder="Caption, title and hashtags"></textarea></label>
+      <div class="toolbar" style="justify-content:flex-start;flex-wrap:wrap">
+        <button class="pill" id="shCopy">Copy caption</button>
+        <button class="pill" id="shShare">Share to Instagram / YouTube</button>
+      </div>
+      <div class="toolbar" style="justify-content:flex-start;flex-wrap:wrap">
+        <a class="pill" style="color:inherit;text-decoration:none" href="https://www.instagram.com/" target="_blank" rel="noopener">Open Instagram</a>
+        <a class="pill" style="color:inherit;text-decoration:none" href="https://studio.youtube.com/" target="_blank" rel="noopener">Open YouTube Studio</a>
+      </div>
+      <p class="note" style="margin:0">Share opens your phone's share menu. Pick Instagram (Reel, Post or Story) or YouTube, then paste the caption.</p>
+      <input type="file" id="shFile" accept="video/*,image/*" hidden>
+    </div>
+    <p class="note">Tokens stay only in this browser. Never paste them into chat or GitHub files.</p>
+  </div>
+</section>
+
+<section id="sp-guide" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Setup guide</h1></div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><b>Get a free Groq key</b><p>Open console.groq.com/keys, sign in with Google, tap Create API Key and copy it.</p><a class="pill" href="https://console.groq.com/keys" target="_blank" rel="noopener">Open Groq</a></div></div>
+      <div class="step"><span class="num">2</span><div><b>Paste it in Connections</b><p>Settings, Connections, paste the key, then tap Test connection.</p><button class="pill" data-open="sp-conn">Open Connections</button></div></div>
+      <div class="step"><span class="num">3</span><div><b>Allow the microphone</b><p>Tap below and choose Allow when Chrome asks.</p><button class="pill" data-open="sp-perm">Open Permissions</button></div></div>
+      <div class="step"><span class="num">4</span><div><b>Start talking</b><p>Tap the orb in the middle of the bottom bar. Speak in Hindi, English or both. Bodam replies by voice and keeps listening.</p></div></div>
+      <div class="step"><span class="num">5</span><div><b>Install it like an app</b><p>In Chrome, open the menu and tap Add to Home screen, or use Install as app in Permissions.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<nav>
+  <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</button>
+  <button data-go="chat"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Chat</button>
+  <button class="navorb" id="navOrb" aria-label="Voice mode"><canvas id="navCanvas"></canvas></button>
+  <button data-go="history"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8z"/></svg>History</button>
+  <button data-go="settings"><svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58-1.92-3.32-2.39.96a7 7 0 0 0-1.62-.94L14.88 3.5h-3.84l-.36 2.68a7 7 0 0 0-1.62.94l-2.39-.96-1.92 3.32 2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58 1.92 3.32 2.39-.96c.5.38 1.04.7 1.62.94l.36 2.68h3.84l.36-2.68a7 7 0 0 0 1.62-.94l2.39.96 1.92-3.32zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>Settings</button>
+</nav>
+<div id="voice" class="voice hide" data-state="idle">
+  <video id="vCam" class="vcam hide" autoplay playsinline muted></video>
+  <div class="vtop"><span class="vname" id="vName">Bodam</span><button class="vround sm hide" id="vFlip" aria-label="Flip camera" style="margin-left:auto;margin-right:10px"><svg viewBox="0 0 24 24"><path d="M12 6V3L8 7l4 4V8c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 14c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 9.74A7.93 7.93 0 0 0 4 14c0 4.42 3.58 8 8 8v3l4-4-4-4z"/></svg></button><button class="vround sm" id="vClose" aria-label="Minimize"><svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button></div>
+  <div class="vstage"><canvas id="vCanvas"></canvas><button class="orbhit" id="vTap" aria-label="Tap"></button></div>
+  <div class="vstate" id="vState">Listening...</div>
+  <p class="vsub">Keeps listening if you minimize this screen.</p>
+  <div class="vline you" id="vYou"></div>
+  <div class="vline" id="vBot"></div>
+  <div class="vbtns">
+    <div class="vb"><button class="vround" id="vCamBtn" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg></button><span>Camera</span></div>
+    <div class="vb"><button class="vround" id="vMute" aria-label="Mute"><svg viewBox="0 0 24 24"><use href="#i-mic"/></svg></button><span id="vMuteL">Mute</span></div>
+    <div class="vb"><button class="vround end" id="vEnd" aria-label="End"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></button><span>End</span></div>
+    <div class="vb"><button class="vround" id="vMin" aria-label="Minimize"><svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button><span>Minimize</span></div>
+  </div>
+</div>
+<button id="vMini" class="vmini hide"><canvas id="miniCanvas"></canvas><span id="vMiniT">Listening...</span></button>
+<div id="toast"></div>
+
+<script>
+/*
+ * IK Bodam - Web version (HTML + JavaScript + Groq API)
+ * Copyright (c) IK Technology. All rights reserved.
+ */
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
+};
+const API = 'https://api.groq.com/openai/v1';
+
+const PERS = {
+  'Friendly': 'You are friendly and casual, with light humor.',
+  'Caring': 'You are warm, kind and supportive.',
+  'Teacher': 'You are a patient teacher who explains with simple examples.',
+  'Coder': 'You are an expert programmer (Python, C++, JavaScript, HTML). You give clean, working code.',
+  'Professional': 'You are professional and to the point.'
+};
+const LANGS = {
+  'Auto':    ['Reply in the same language the user writes in. If the user writes Hindi in Roman letters (Hinglish), reply in Hinglish using Roman letters, not Devanagari.', 'en-IN', ''],
+  'English': ['Always reply in English.', 'en-IN', 'en'],
+  'Hindi':   ['Always reply in Hindi.', 'hi-IN', 'hi']
+};
+const STYLE = { Short: 'Keep replies to 1-3 sentences.', Balanced: 'Keep replies short and clear.', Detailed: 'Give detailed replies.' };
+const DEF = { name: 'Bodam', pers: 'Friendly', lang: 'Auto', style: 'Balanced', key: '', model: '', custom: '',
+              voice: true, voiceName: '', speed: 1, auto: false, engine: 'groq', user: '', memOn: true };
+
+let S = { ...DEF, ...store.get('bodam_settings', {}) };
+if (!PERS[S.pers]) S.pers = DEF.pers;
+if (!LANGS[S.lang]) S.lang = DEF.lang;
+let history = store.get('bodam_history', []);
+let memory = store.get('bodam_memory', []);
+let allModels = store.get('bodam_all_models', []);
+let conv = null, busy = false, pendingImg = null, pendingFile = null;
+
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2400); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+const FILES = {}; let fileSeq = 0;
+const EXT = { html: 'html', htm: 'html', javascript: 'js', js: 'js', jsx: 'jsx', ts: 'ts', typescript: 'ts', python: 'py', py: 'py', css: 'css',
+  cpp: 'cpp', 'c++': 'cpp', c: 'c', java: 'java', kotlin: 'kt', kt: 'kt', json: 'json', xml: 'xml', php: 'php', sql: 'sql', bash: 'sh', sh: 'sh',
+  shell: 'sh', markdown: 'md', md: 'md', csv: 'csv', yaml: 'yml', yml: 'yml', dart: 'dart', go: 'go', rust: 'rs', rs: 'rs', csharp: 'cs', cs: 'cs', svg: 'svg', txt: 'txt', text: 'txt' };
+const MAIN = { html: 'index', py: 'main', js: 'script', css: 'style', cpp: 'main', c: 'main', java: 'Main', kt: 'Main', json: 'data', md: 'notes', txt: 'file' };
+function fileName(info, used) {
+  info = (info || '').trim().replace(/^file:/i, '');
+  let name = /\.[a-z0-9]+$/i.test(info) ? info.split(/[\s:]/).pop() : '';
+  if (!name) { const ext = EXT[info.toLowerCase()] || 'txt'; name = (MAIN[ext] || 'code') + '.' + ext; }
+  name = name.replace(/[^\w.\-\/]/g, '').split('/').pop() || 'file.txt';
+  let n = name, k = 2; while (used.has(n)) n = name.replace(/(\.[^.]+)?$/, '-' + (k++) + '$1'); used.add(n);
+  return n;
+}
+function fileCard(name, code, writing) {
+  const id = 'f' + (++fileSeq); FILES[id] = { name, code };
+  const ext = (name.split('.').pop() || 'txt').slice(0, 4), lines = code.split('\n').length;
+  const size = code.length > 1024 ? (code.length / 1024).toFixed(1) + ' KB' : code.length + ' B';
+  return `<div class="fcard${writing ? ' wr' : ''}" data-f="${id}"><i class="fi">${esc(ext)}</i><span class="fx"><b>${esc(name)}</b><small>${writing ? 'Writing... ' : ''}${lines} line${lines === 1 ? "" : "s"} · ${size}</small></span>` +
+    (writing ? '' : `<span class="fb"><button class="dl" data-fa="dl">Download</button><button data-fa="cp">Copy</button>${/\.(html?|svg)$/i.test(name) ? '<button data-fa="op">Open</button>' : ''}<button data-fa="vw">View</button></span>`) + '</div>';
+}
+function fmt(t) {
+  const used = new Set();
+  return esc(t)
+    .replace(/```([^\n`]*)\n?([\s\S]*?)(```|$)/g, (m, info, c, end) => {
+      const code = c.replace(/\n$/, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+      const named = /\.[a-z0-9]+$/i.test(info.trim()) || /^file:/i.test(info.trim());
+      if (!named && code.split('\n').length <= 6 && end) return '<pre>' + c.trim() + '</pre>';
+      return fileCard(fileName(info, used), code, !end);
+    })
+    .replace(/\n+(<div class="fcard)/g, '$1').replace(/(<\/span><\/div>)\n+/g, '$1')
+    .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/^#{1,4} +(.+)$/gm, '<b class="hd">$1</b>');
+}
+function stripTags(t) { return t.replace(/\[\[(REMEMBER|FORGET):[^\]]*\]\]/gi, '').replace(/\[\[[^\]]*$/, '').trim(); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-fa]'); if (!b) return;
+  const card = b.closest('.fcard'), f = FILES[card?.dataset.f]; if (!f) return;
+  const a = b.dataset.fa;
+  const type = /\.html?$/i.test(f.name) ? 'text/html' : /\.svg$/i.test(f.name) ? 'image/svg+xml' : /\.json$/i.test(f.name) ? 'application/json' : 'text/plain';
+  if (a === 'dl') { const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([f.code], { type: type + ';charset=utf-8' })); l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); toast('Downloading ' + f.name); }
+  if (a === 'cp') { navigator.clipboard?.writeText(f.code).then(() => toast('Copied ' + f.name), () => toast('Copy failed')); }
+  if (a === 'op') window.open(URL.createObjectURL(new Blob([f.code], { type })), '_blank');
+  if (a === 'vw') {
+    const pre = card.nextElementSibling?.classList.contains('fview') ? card.nextElementSibling : null;
+    if (pre) return pre.remove();
+    const v = document.createElement('pre'); v.className = 'fview'; v.textContent = f.code; card.after(v);
+  }
+});
+
+// ---------- navigation ----------
+function go(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === name));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === name));
+  if (name === 'history') renderHistory();
+  if (name === 'settings') loadSettingsForm();
+  if (name === 'chat') scrollDown();
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.go));
+
+// ---------- local engine (works offline) ----------
+const GREETS = ['hi', 'hello', 'hey', 'hii', 'yo'];
+function localAnswer(text) {
+  const l = text.toLowerCase().trim().replace(/[?!.=]+$/g, '').trim();
+  const now = new Date();
+  if (GREETS.includes(l)) return `Hello${S.user ? ' ' + S.user : ''}! I am ${S.name}. How can I help you?`;
+  if (l === 'time' || /what time|current time|time now|tell me the time/.test(l))
+    return `It is ${now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}.`;
+  if (l === 'date' || /what is the date|today'?s date|what day is it/.test(l))
+    return `Today is ${now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}.`;
+  if (/^[\d\s.+\-*/%^()]+$/.test(l) && /\d/.test(l) && /[+\-*/%^]/.test(l)) {
+    try {
+      const v = Function('"use strict";return (' + l.replace(/\^/g, '**') + ')')();
+      if (typeof v === 'number' && isFinite(v)) return `${l} = ${+v.toFixed(10)}`;
+    } catch {}
+  }
+  return null;
+}
+
+// ---------- Groq models ----------
+const SKIP = /whisper|tts|guard|playai|orpheus|safeguard|distil|embed|compound/i;
+const PREFER = [/gpt-oss-120b/, /llama-4-maverick/, /llama-3\.3-70b/, /kimi/, /qwen/, /llama-4-scout/, /gpt-oss-20b/, /llama/];
+async function fetchAllModels() {
+  const r = await fetch(API + '/models', { headers: { 'Authorization': 'Bearer ' + S.key } });
+  if (!r.ok) throw new Error(r.status === 401 ? 'Invalid API key. Check it in Settings.' : 'Could not load models (' + r.status + ').');
+  const j = await r.json();
+  allModels = (j.data || []).filter(m => m.active !== false).map(m => m.id).sort();
+  store.set('bodam_all_models', allModels);
+  return allModels;
+}
+const chatModels = ids => ids.filter(i => !SKIP.test(i));
+function pickBest(ids) { for (const p of PREFER) { const m = ids.find(id => p.test(id)); if (m) return m; } return ids[0] || ''; }
+async function ensureModel(force) {
+  if (S.custom.trim()) return S.custom.trim();
+  if (S.model && !force) return S.model;
+  const best = pickBest(chatModels(await fetchAllModels()));
+  if (!best) throw new Error('No chat model available on your Groq account.');
+  S.model = best; store.set('bodam_settings', S);
+  return best;
+}
+const VISION = [/qwen3\.[6-9]|qwen-?[4-9]/i, /llama-4-maverick/i, /llama-4-scout/i, /vision|-vl|vl-|llava|muse|gemma-?[3-9]/i];
+function pickVision() { for (const r of VISION) { const m = allModels.find(i => r.test(i)); if (m) return m; } return ''; }
+async function visionModel(force) {
+  if (force || !allModels.length) await fetchAllModels();
+  let m = pickVision();
+  if (!m && !force) { await fetchAllModels(); m = pickVision(); }
+  return m;
+}
+function whisperModel() {
+  return allModels.find(i => /whisper-large-v3-turbo/.test(i)) || allModels.find(i => /whisper/.test(i)) || 'whisper-large-v3-turbo';
+}
+
+// ---------- Groq chat (streaming) ----------
+function systemPrompt() {
+  let p = `Your name is ${S.name}. You are the AI assistant of IK Technology, created by Imran. ` +
+    `If asked who made you, say that. ${PERS[S.pers]} ${LANGS[S.lang][0]} ${STYLE[S.style]} ` +
+    `Do not use emojis. When you write code, a full page or any long text file, deliver it as a file: put each file in its own markdown code block whose info string is the file name, for example \`\`\`index.html or \`\`\`main.py. The app shows these as downloadable files, so keep the text outside the files short (what the file does and how to use it) and never repeat the code. Very short snippets of one to five lines can stay as normal code blocks. ` +
+    `If the user attaches a file, its content is given to you inside a code block named after the file; when asked to change it, return the full updated file with the same name.`;
+  if (S.user) p += ` The user's name is ${S.user}.`;
+  if (S.memOn) {
+    if (memory.length) p += `\nThings you remember about the user:\n- ${memory.join('\n- ')}`;
+    p += `\nIf the user shares a lasting personal fact or preference (name, likes, goals, important people) or asks you to remember something, ` +
+         `add at the very end of your reply one line per fact: [[REMEMBER: short fact]]. ` +
+         `If the user asks you to forget something, add [[FORGET: the fact]]. Never mention these tags.`;
+  }
+  return p;
+}
+function buildMessages(msgs, img) {
+  const out = [{ role: 'system', content: systemPrompt() }];
+  const last = msgs.length - 1;
+  const recent = msgs.slice(-20);
+  let lastFile = -1; recent.forEach((m, k) => { if (m.file) lastFile = k; });
+  recent.forEach((m, k, arr) => {
+    const role = m.role === 'user' ? 'user' : 'assistant';
+    if (img && k === arr.length - 1 && role === 'user') {
+      out.push({ role, content: [{ type: 'text', text: m.text }, { type: 'image_url', image_url: { url: img } }] });
+    } else {
+      let c = m.img ? m.text + ' [user shared an image earlier]' : m.text;
+      if (m.file) c = (k === lastFile ? `Attached file ${m.file.name}${m.file.cut ? ' (only the first part, file was cut)' : ''}:\n\`\`\`${m.file.name}\n${m.file.text}\n\`\`\`\n\n` : `[user attached ${m.file.name} earlier]\n`) + c;
+      out.push({ role, content: c });
+    }
+  });
+  return out;
+}
+async function streamGroq(messages, model, onDelta, extra = {}) {
+  let r;
+  try {
+    r = await fetch(API + '/chat/completions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + S.key },
+      body: JSON.stringify({ model, messages, temperature: 0.7, stream: true, ...extra })
+    });
+  } catch { throw new Error('Network error. Check your internet and try again.'); }
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    const e = new Error(j.error?.message || r.statusText); e.status = r.status; throw e;
+  }
+  const reader = r.body.getReader(), dec = new TextDecoder();
+  let buf = '', full = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    const lines = buf.split('\n'); buf = lines.pop();
+    for (const line of lines) {
+      const t = line.trim();
+      if (!t.startsWith('data:')) continue;
+      const d = t.slice(5).trim();
+      if (d === '[DONE]') continue;
+      try { const c = JSON.parse(d).choices?.[0]?.delta?.content; if (c) { full += c; onDelta(full); } } catch {}
+    }
+  }
+  return full.trim() || '...';
+}
+function friendly(e) {
+  if (e.status === 401) return 'Invalid API key. Check it in Settings.';
+  if (e.status === 429) return 'Rate limit reached. Try again in a moment.';
+  if (e.status === 413) return 'Image too large. Try a smaller one.';
+  return e.status ? `Groq error ${e.status}: ${e.message}` : e.message;
+}
+async function askGroq(msgs, img, onDelta, retried) {
+  if (!S.key) throw new Error('Add your Groq API key in Settings (free at console.groq.com/keys).');
+  let model;
+  if (img) {
+    model = await visionModel(retried);
+    if (!model) {
+      if (voiceOn) return askGroq(msgs, null, onDelta, retried);
+      throw new Error('No image model available on your Groq account right now.');
+    }
+  } else model = await ensureModel(false);
+  try {
+    return await streamGroq(buildMessages(msgs, img), model, onDelta);
+  } catch (e) {
+    if (img && !retried && (e.status === 404 || e.status === 400) && /model|image|vision|content/i.test(e.message)) {
+      return askGroq(msgs, img, onDelta, true);
+    }
+    if (img && retried && voiceOn) return askGroq(msgs, null, onDelta, true);
+    if (!img && !retried && !S.custom.trim() && (e.status === 404 || e.status === 400) && /model/i.test(e.message)) {
+      S.model = ''; await ensureModel(true); return askGroq(msgs, img, onDelta, true);
+    }
+    throw new Error(friendly(e));
+  }
+}
+
+// ---------- memory ----------
+function applyMemoryTags(text) {
+  if (!S.memOn) return;
+  let changed = false;
+  for (const m of text.matchAll(/\[\[REMEMBER:\s*([^\]]+)\]\]/gi)) {
+    const f = m[1].trim();
+    if (f && !memory.some(x => x.toLowerCase() === f.toLowerCase())) { memory.push(f); changed = true; }
+  }
+  for (const m of text.matchAll(/\[\[FORGET:\s*([^\]]+)\]\]/gi)) {
+    const f = m[1].trim().toLowerCase(), n = memory.length;
+    memory = memory.filter(x => { const y = x.toLowerCase(); return !(y.includes(f) || f.includes(y)); });
+    if (memory.length !== n) changed = true;
+  }
+  if (changed) { memory = memory.slice(-60); store.set('bodam_memory', memory); toast('Memory updated'); }
+}
+function renderMemory() {
+  const L = $('memList');
+  L.innerHTML = memory.length ? '' : '<p class="note" style="margin:0">Nothing saved yet. Tell me things like "remember that I like cricket".</p>';
+  memory.forEach((f, i) => {
+    const d = document.createElement('div'); d.className = 'mem';
+    d.innerHTML = `<span>${esc(f)}</span><button class="del" title="Forget"><svg><use href="#i-del"/></svg></button>`;
+    d.querySelector('button').onclick = () => { memory.splice(i, 1); store.set('bodam_memory', memory); renderMemory(); };
+    L.appendChild(d);
+  });
+}
+$('clearMem').onclick = () => { if (confirm('Forget everything Bodam remembers about you?')) { memory = []; store.set('bodam_memory', []); renderMemory(); } };
+
+// ---------- chat ----------
+function addBubble(text, who, extra = '', img = '', file = null) {
+  const d = document.createElement('div');
+  d.className = `msg ${who} ${extra}`;
+  d.innerHTML = (img ? `<img class="mimg" src="${img}" alt="">` : '') + (file ? fileCard(file.name, file.text) : '') + fmt(text);
+  if (who === 'bot' && !extra) addTools(d, text);
+  $('msgs').appendChild(d); scrollDown();
+  return d;
+}
+function addTools(d, text) {
+  const t = document.createElement('div'); t.className = 'tools';
+  t.innerHTML = '<button title="Copy"><svg><use href="#i-copy"/></svg></button><button title="Speak"><svg><use href="#i-vol"/></svg></button>';
+  t.children[0].onclick = () => { navigator.clipboard?.writeText(text); toast('Copied'); };
+  t.children[1].onclick = () => speak(text, true);
+  d.appendChild(t);
+}
+function nearBottom() { const m = $('msgs'); return m.scrollHeight - m.scrollTop - m.clientHeight < 120; }
+function scrollDown() { requestAnimationFrame(() => { $('msgs').scrollTop = $('msgs').scrollHeight; }); }
+
+function newChat() {
+  conv = { id: Date.now().toString(), title: 'New chat', time: Date.now(), messages: [] };
+  $('msgs').innerHTML = '';
+  addBubble(`Hi${S.user ? ' ' + S.user : ''}, I am ${S.name}. What can I do for you?`, 'bot', 'hello');
+}
+function saveConv() {
+  if (!conv.messages.length) return;
+  conv.title = (conv.messages.find(m => m.role === 'user')?.text || 'Chat').slice(0, 45);
+  conv.time = Date.now();
+  history = history.filter(h => h.id !== conv.id); history.push(conv);
+  while (!store.set('bodam_history', history.slice(-60)) && history.length > 1) history.shift();
+}
+
+async function handle(text, spoken = false, onPart) {
+  text = (text || '').replace(/\s+/g, ' ').trim();
+  const img = pendingImg, file = pendingFile;
+  if (!text && !img && !file) return;
+  if (busy) return toast('Please wait, still replying...');
+  if (!img && /^(clear|new chat|clear chat)$/i.test(text)) return newChat();
+  if (img && !text) text = 'What is in this image?';
+  if (file && !text) text = 'Read this file and tell me what it is and what is inside it.';
+  clearImage();
+  go('chat');
+  const um = { role: 'user', text }; if (img) um.img = img.thumb; if (file) um.file = file;
+  conv.messages.push(um); addBubble(text, 'user', '', img?.thumb, file); saveConv();
+
+  const local = img || file ? null : localAnswer(text);
+  if (local) return reply(local, spoken);
+
+  busy = true; setThinking(true);
+  const bubble = addBubble('', 'bot', 'typing');
+  bubble.innerHTML = '<span></span><span></span><span></span>';
+  try {
+    const full = await askGroq(conv.messages, img?.full, part => {
+      const stick = nearBottom();
+      bubble.classList.remove('typing');
+      bubble.innerHTML = fmt(stripTags(part)) + '<i class="caret"></i>';
+      onPart?.(part);
+      if (stick) scrollDown();
+    });
+    applyMemoryTags(full);
+    bubble.remove();
+    return reply(stripTags(full) || '...', spoken);
+  } catch (e) {
+    bubble.remove(); addBubble(e.message, 'bot', 'err'); return e.message;
+  } finally { busy = false; setThinking(false); }
+}
+function reply(text, spoken) {
+  conv.messages.push({ role: 'bot', text }); addBubble(text, 'bot'); saveConv();
+  if (!voiceOn && (spoken || S.voice)) speak(text);
+  return text;
+}
+function setThinking(on) {
+  $('ring').classList.toggle('think', on);
+  $('cStatus').textContent = on ? 'Thinking...' : statusText();
+}
+function statusText() { return S.key ? 'Online' : 'API key needed'; }
+
+// ---------- images ----------
+function loadImage(file, max) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      res(c.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => rej(new Error('Could not open this image.'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+const TEXT_EXT = /\.(txt|md|html?|css|js|jsx|ts|tsx|json|py|cpp|cc|c|h|hpp|java|kt|kts|xml|csv|tsv|sql|php|sh|bat|yml|yaml|ini|cfg|conf|log|dart|go|rs|cs|rb|swift|lua|svg|gradle|properties|env|toml|srt|vtt)$/i;
+const MAX_FILE = 24000;
+let pdfLib = null;
+async function readPdf(f) {
+  if (!pdfLib) {
+    await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'; sc.onload = res; sc.onerror = () => rej(new Error('Could not load the PDF reader. Check internet.')); document.head.appendChild(sc); });
+    pdfLib = window.pdfjsLib; pdfLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+  const doc = await pdfLib.getDocument({ data: await f.arrayBuffer() }).promise;
+  let out = '';
+  for (let i = 1; i <= doc.numPages && out.length < MAX_FILE; i++) {
+    const pg = await (await doc.getPage(i)).getTextContent();
+    out += `--- Page ${i} ---\n` + pg.items.map(it => it.str).join(' ') + '\n';
+  }
+  if (!out.replace(/--- Page \d+ ---|\s/g, '')) throw new Error('This PDF has no readable text (it may be scanned photos).');
+  return out;
+}
+async function attachFile(f) {
+  let text;
+  if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') text = await readPdf(f);
+  else if (TEXT_EXT.test(f.name) || /^text\//.test(f.type) || f.type === 'application/json') text = await f.text();
+  else throw new Error('Bodam can read photos, PDF, text and code files. This file type is not supported yet.');
+  const cut = text.length > MAX_FILE;
+  clearImage();
+  pendingFile = { name: f.name, text: cut ? text.slice(0, MAX_FILE) : text, cut };
+  $('pvFile').innerHTML = `<i class="fi" style="font:700 10px monospace;color:var(--acc)">${esc((f.name.split('.').pop() || '').toUpperCase().slice(0, 4))}</i><b>${esc(f.name)}</b>`;
+  $('pvFile').classList.add('on'); $('pvImg').style.display = 'none'; $('preview').classList.add('on');
+  go('chat'); $('cInput').placeholder = cut ? 'File is long, Bodam reads the first part. Ask...' : 'Ask about this file...'; $('cInput').focus();
+}
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  if (!/^image\//.test(f.type)) { try { await attachFile(f); } catch (err) { toast(err.message); } return; }
+  try {
+    clearImage();
+    $('pvImg').style.display = '';
+    pendingImg = { full: await loadImage(f, 1024), thumb: await loadImage(f, 320) };
+    $('pvImg').src = pendingImg.thumb; $('preview').classList.add('on');
+    go('chat'); $('cInput').placeholder = 'Ask about this image...'; $('cInput').focus();
+  } catch (err) { toast(err.message); }
+};
+function clearImage() { pendingImg = null; pendingFile = null; $('pvFile').classList.remove('on'); $('pvImg').style.display = ''; $('preview').classList.remove('on'); $('cInput').placeholder = 'Message...'; }
+$('pvX').onclick = clearImage;
+$('attach').onclick = () => $('file').click();
+
+// ---------- voice output ----------
+let voices = [];
+function loadVoices() {
+  voices = 'speechSynthesis' in window ? speechSynthesis.getVoices() : [];
+  const sel = $('sVoiceName');
+  sel.innerHTML = '<option value="">Auto</option>' + voices
+    .filter(v => /^(hi|en)/i.test(v.lang))
+    .map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${v.lang})</option>`).join('');
+  sel.value = S.voiceName;
+}
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+const VT = { female: { pitch: 1.15, rate: 1, hd: 'diana' }, male: { pitch: 0.82, rate: 1, hd: 'daniel' }, deep: { pitch: 0.5, rate: 0.9, hd: 'troy' }, auto: { pitch: 1, rate: 1, hd: 'hannah' } };
+const FEM = /female|woman|zira|samantha|veena|heera|kalpana|lekha|swara|neerja|aditi|raveena|susan|karen|moira|tessa|fiona|victoria|allison|ava|serena|google uk english female|-x-(hia|ena|enb|tpc|sfg|iol)/i;
+const MAL = /\bmale|\bman\b|david|mark|ravi|hemant|prabhat|madhur|rishi|daniel|alex|fred|thomas|george|arthur|google uk english male|-x-(hic|hid|enc|end|iom|tpd|tpf)/i;
+function pickVoice(lang) {
+  const v0 = voices.find(v => v.name === S.voiceName); if (v0) return v0;
+  const same = voices.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+  const pool = same.length ? same : voices;
+  const t = S.vtype || 'female';
+  const exact = pool.filter(v => v.lang.replace('_', '-') === lang);
+  const tryIn = arr => t === 'female' ? arr.find(v => FEM.test(v.name) && !/\bmale/i.test(v.name.replace(/female/i, '')))
+    : (t === 'male' || t === 'deep') ? arr.find(v => MAL.test(v.name) && !FEM.test(v.name)) : null;
+  return tryIn(exact) || tryIn(pool) || exact[0] || pool[0] || null;
+}
+function speechText(text) {
+  return text.replace(/```[\s\S]*?```/g, ' Code is shown on screen. ').replace(/https?:\/\/\S+/g, ' link ').replace(/[*#`_>|]/g, '').slice(0, 900);
+}
+function makeUtter(text) {
+  const clean = speechText(text);
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = /[\u0900-\u097F]/.test(clean) ? 'hi-IN' : LANGS[S.lang][1];
+  const t = VT[S.vtype] || VT.female;
+  u.rate = S.speed * t.rate; u.pitch = t.pitch;
+  const v = pickVoice(u.lang); if (v) u.voice = v;
+  return u;
+}
+// HD voice (Groq Orpheus, English only)
+let hdAudio = null, hdRun = 0, hdWarned = false;
+function stopSpeech() {
+  hdRun++;
+  if (hdAudio) { try { hdAudio.pause(); } catch {} hdAudio = null; }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function hdChunks(text) {
+  const out = []; let cur = '';
+  for (const part of speechText(text).replace(/\s+/g, ' ').split(/(?<=[.!?,;:])\s+/)) {
+    let p = part;
+    while (p.length > 190) { const cut = p.lastIndexOf(' ', 190) > 60 ? p.lastIndexOf(' ', 190) : 190; out.push((cur + ' ' + p.slice(0, cut)).trim()); cur = ''; p = p.slice(cut); }
+    if ((cur + ' ' + p).trim().length > 190) { out.push(cur.trim()); cur = p; } else cur = (cur + ' ' + p).trim();
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out.filter(Boolean);
+}
+async function hdFetch(chunk) {
+  const r = await fetch(API + '/audio/speech', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + S.key },
+    body: JSON.stringify({ model: 'canopylabs/orpheus-v1-english', voice: (VT[S.vtype] || VT.female).hd, input: chunk, response_format: 'wav' })
+  });
+  if (!r.ok) { let m = ''; try { m = (await r.json()).error?.message || ''; } catch {} const e = new Error(m || 'HD voice error ' + r.status); e.status = r.status; throw e; }
+  return URL.createObjectURL(await r.blob());
+}
+const useHd = text => S.hd && S.key && !/[\u0900-\u097F]/.test(text);
+async function speakHd(text) {
+  const run = ++hdRun, parts = hdChunks(text);
+  if (!parts.length) return;
+  let next = hdFetch(parts[0]);
+  for (let i = 0; i < parts.length; i++) {
+    const url = await next;
+    if (run !== hdRun) { URL.revokeObjectURL(url); return; }
+    if (i + 1 < parts.length) next = hdFetch(parts[i + 1]); next.catch?.(() => {});
+    await new Promise(res => {
+      const a = new Audio(url); hdAudio = a;
+      a.playbackRate = Math.min(1.6, Math.max(0.6, S.speed));
+      const done = () => { URL.revokeObjectURL(url); res(); };
+      a.onended = done; a.onerror = done; a.onpause = done;
+      a.play().catch(done);
+    });
+    if (run !== hdRun) return;
+  }
+}
+function browserSpeak(text) {
+  return new Promise(res => {
+    if (!('speechSynthesis' in window)) return res();
+    speechSynthesis.cancel();
+    const u = makeUtter(text);
+    let done = false;
+    const fin = () => { if (done) return; done = true; clearTimeout(tm); res(); };
+    const tm = setTimeout(fin, 4000 + u.text.length * 95);
+    u.onend = fin; u.onerror = fin;
+    speechSynthesis.speak(u);
+  });
+}
+async function speakAny(text) {
+  if (useHd(text)) {
+    try { return await speakHd(text); }
+    catch (e) {
+      if (!hdWarned) { hdWarned = true; toast(/terms/i.test(e.message) ? 'HD voice: accept the Orpheus terms once at console.groq.com/playground' : 'HD voice failed, using phone voice. ' + e.message); }
+    }
+  }
+  return browserSpeak(text);
+}
+function speak(text, force) {
+  if (!S.voice && !force) return;
+  stopSpeech(); speakAny(text);
+}
+
+// ---------- voice input: smooth recorder + Groq Whisper (no beep) ----------
+let listening = false, micStream = null, recorder = null, chunks = [], audioCtx = null, rafId = 0, heard = false, discard = false;
+const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+
+function listen() {
+  if (listening) return stopRecording(false);
+  if (busy) return toast('Please wait, still replying...');
+  if (S.engine === 'groq' && S.key && canRecord()) return startRecording();
+  browserListen();
+}
+async function startRecording() {
+  stopSpeech();
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  } catch { return toast('Allow microphone access in browser settings.'); }
+  const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+  recorder = new MediaRecorder(micStream, mime ? { mimeType: mime } : {});
+  chunks = []; heard = false; discard = false;
+  recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  recorder.onstop = onRecordStop;
+  recorder.start(250);
+  setListening(true);
+  watchLevel();
+}
+function watchLevel() {
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  audioCtx.resume?.();
+  const src = audioCtx.createMediaStreamSource(micStream);
+  const an = audioCtx.createAnalyser(); an.fftSize = 1024; src.connect(an);
+  const data = new Uint8Array(an.fftSize), bars = [...document.querySelectorAll('#bars i')];
+  const t0 = performance.now(); let lastLoud = t0, noise = 0, frames = 0, smooth = 0;
+  const loop = () => {
+    if (!listening) { src.disconnect(); return; }
+    an.getByteTimeDomainData(data);
+    let sum = 0; for (const v of data) { const x = (v - 128) / 128; sum += x * x; }
+    const rms = Math.sqrt(sum / data.length), now = performance.now();
+    if (now - t0 < 350) { noise += rms; frames++; }
+    const floor = frames ? noise / frames : 0.01, th = Math.max(0.018, floor * 2.2);
+    if (now - t0 > 350 && rms > th) { heard = true; lastLoud = now; }
+    smooth = smooth * 0.7 + Math.min(1, rms * 8) * 0.3; micLevel = smooth;
+    $('ring').style.transform = `scale(${1 + smooth * 0.12})`;
+    bars.forEach((b, i) => b.style.height = (4 + smooth * 18 * (0.55 + 0.45 * Math.abs(Math.sin(now / 120 + i)))) + 'px');
+    if (heard && now - lastLoud > 1400) return stopRecording(false);
+    if (!heard && now - t0 > 8000) return stopRecording(true);
+    if (now - t0 > 60000) return stopRecording(false);
+    rafId = requestAnimationFrame(loop);
+  };
+  loop();
+}
+function stopRecording(cancel) {
+  if (!listening) return;
+  discard = cancel || !heard;
+  setListening(false);
+  cancelAnimationFrame(rafId);
+  $('ring').style.transform = '';
+  document.querySelectorAll('#bars i').forEach(b => b.style.height = '');
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+}
+async function onRecordStop() {
+  micStream?.getTracks().forEach(t => t.stop()); micStream = null;
+  if (discard || !chunks.length) { if (dictateTarget) return finishDictation(''); if (voiceOn) return voiceNoSpeech(); $('hint').textContent = 'Did not catch that. Tap to try again'; return; }
+  const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+  if (voiceOn) setV('thinking');
+  $('hint').textContent = 'Understanding...';
+  try {
+    const text = await transcribe(blob);
+    $('hint').textContent = 'Tap to talk';
+    if (dictateTarget) return finishDictation(text);
+    if (voiceOn) return voiceGotText(text);
+    if (text) handle(text, true); else toast('Did not catch that. Try again.');
+  } catch (e) {
+    $('hint').textContent = 'Tap to talk'; toast(e.message); if (voiceOn) voiceNoSpeech();
+  }
+}
+async function transcribe(blob, retried) {
+  if (!allModels.length) { try { await fetchAllModels(); } catch {} }
+  const ext = /mp4/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm';
+  const fd = new FormData();
+  fd.append('file', blob, 'voice.' + ext);
+  fd.append('model', retried ? 'whisper-large-v3' : whisperModel());
+  fd.append('response_format', 'json');
+  fd.append('temperature', '0');
+  if (!LANGS[S.lang][2]) fd.append('prompt', 'Hindi aur English mix baat. Haan bhai, kya haal hai? Mujhe ek app banana hai. Hello, how are you?');
+  if (LANGS[S.lang][2]) fd.append('language', LANGS[S.lang][2]);
+  let r;
+  try { r = await fetch(API + '/audio/transcriptions', { method: 'POST', headers: { 'Authorization': 'Bearer ' + S.key }, body: fd }); }
+  catch { throw new Error('Network error while sending voice.'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    if (!retried && (r.status === 404 || r.status === 400) && /model/i.test(j.error?.message || '')) return transcribe(blob, true);
+    const e = new Error(j.error?.message || r.statusText); e.status = r.status; throw new Error(friendly(e));
+  }
+  return (j.text || '').trim();
+}
+
+// fallback: browser speech recognition
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function browserListen() {
+  if (!SR) return toast(S.key ? 'Voice input is not supported here. Use Chrome.' : 'Add your Groq API key in Settings for voice.');
+  stopSpeech();
+  rec = new SR();
+  rec.lang = LANGS[S.lang][1]; rec.interimResults = true; rec.maxAlternatives = 1;
+  let finalText = '';
+  rec.onstart = () => { setListening(true); $('bars').classList.add('anim'); };
+  rec.onresult = e => {
+    let t = ''; for (const r of e.results) t += r[0].transcript;
+    $('hint').textContent = t || 'Listening...';
+    if (e.results[e.results.length - 1].isFinal) finalText = t;
+  };
+  rec.onerror = e => toast(e.error === 'not-allowed' ? 'Allow microphone access in browser settings.' : 'Did not catch that. Try again.');
+  rec.onend = () => { setListening(false); $('bars').classList.remove('anim'); if (finalText.trim()) handle(finalText, true); };
+  rec.start();
+  listening = 'browser';
+}
+const _stop = stopRecording;
+stopRecording = function (cancel) { if (listening === 'browser') { rec?.stop(); return; } _stop(cancel); };
+
+function setListening(on) {
+  listening = on;
+  $('ring').classList.toggle('live', !!on); $('bars').classList.toggle('live', !!on); $('cMic').classList.toggle('live', !!on); $('dMic').classList.toggle('live', !!on && !!dictateTarget);
+  $('hint').textContent = on ? 'Listening...' : 'Tap to talk';
+}
+
+// ---------- history ----------
+function renderHistory() {
+  const q = $('search').value.toLowerCase();
+  const items = [...history].reverse().filter(c => !q || c.messages.some(m => m.text.toLowerCase().includes(q)));
+  const L = $('hList'); L.innerHTML = '';
+  if (!items.length) { L.innerHTML = '<p class="empty">No chats yet.</p>'; return; }
+  for (const c of items) {
+    const last = c.messages[c.messages.length - 1]?.text || '';
+    const d = document.createElement('div'); d.className = 'hitem';
+    d.innerHTML = `<button class="x"><b>${esc(c.title)}</b><small>${esc(last.slice(0, 70))}</small></button>
+      <small style="color:var(--muted)">${new Date(c.time).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</small>
+      <button class="del" title="Delete"><svg><use href="#i-del"/></svg></button>`;
+    d.querySelector('.x').onclick = () => openConv(c.id);
+    d.querySelector('.del').onclick = () => {
+      history = history.filter(h => h.id !== c.id); store.set('bodam_history', history);
+      if (conv.id === c.id) newChat(); renderHistory();
+    };
+    L.appendChild(d);
+  }
+}
+function openConv(id) {
+  const c = history.find(h => h.id === id); if (!c) return;
+  conv = c; $('msgs').innerHTML = '';
+  c.messages.forEach(m => addBubble(m.text, m.role === 'user' ? 'user' : 'bot', '', m.img, m.file));
+  go('chat');
+}
+$('search').oninput = renderHistory;
+$('clearAll').onclick = () => {
+  if (confirm('Delete all chats?')) { history = []; store.set('bodam_history', []); newChat(); renderHistory(); }
+};
+
+// ---------- settings ----------
+$('sPers').innerHTML = Object.keys(PERS).map(k => `<option>${k}</option>`).join('');
+$('sLang').innerHTML = Object.keys(LANGS).map(k => `<option>${k}</option>`).join('');
+function fillModels(ids) {
+  ids = chatModels(ids);
+  if (S.model && !ids.includes(S.model)) ids = [S.model, ...ids];
+  $('sModel').innerHTML = '<option value="">Auto (best available)</option>' + ids.map(i => `<option value="${esc(i)}">${esc(i)}</option>`).join('');
+  $('sModel').value = S.model;
+}
+function loadSettingsForm() {
+  $('sName').value = S.name; $('sPers').value = S.pers; $('sLang').value = S.lang; $('sStyle').value = S.style;
+  $('sKey').value = S.key; fillModels(allModels); $('sCustom').value = S.custom;
+  $('sVoice').checked = S.voice; $('sSpeed').value = S.speed; $('spdV').textContent = S.speed + 'x';
+  $('sAuto').checked = S.auto; $('sEngine').value = S.engine; $('sUser').value = S.user; $('sMem').checked = S.memOn; $('sOrb').value = S.orb || 'rings';
+  $('sVtype').value = S.vtype || 'female'; $('sHd').checked = !!S.hd; $('ghToken').value = S.ghToken || ''; ghShow();
+  loadVoices(); renderMemory();
+}
+$('loadModels').onclick = async () => {
+  const k = $('sKey').value.trim(); if (!k) return toast('Enter your API key first');
+  S.key = k;
+  try { const ids = await fetchAllModels(); fillModels(ids); toast(chatModels(ids).length + ' models loaded'); }
+  catch (e) { toast(e.message); }
+};
+$('sSpeed').oninput = e => $('spdV').textContent = e.target.value + 'x';
+if ($('save')) $('save').onclick = () => {
+  S = { ...S, name: $('sName').value.trim() || 'Bodam', pers: $('sPers').value, lang: $('sLang').value, style: $('sStyle').value,
+        key: $('sKey').value.trim(), model: $('sModel').value, custom: $('sCustom').value, voice: $('sVoice').checked,
+        voiceName: $('sVoiceName').value, speed: +$('sSpeed').value, auto: $('sAuto').checked,
+        engine: $('sEngine').value, user: $('sUser').value.trim(), memOn: $('sMem').checked };
+  store.set('bodam_settings', S); applyName(); toast('Saved');
+};
+function applyName() {
+  const n = S.name.toUpperCase(), h = Math.ceil(n.length / 2);
+  $('hName').innerHTML = esc(n.slice(0, h)) + '<span>' + esc(n.slice(h)) + '</span>';
+  $('cName').textContent = S.name;
+  $('hStatus').textContent = S.key ? 'Groq AI connected' : 'Add Groq API key in Settings';
+  $('hStatus').classList.toggle('off', !S.key);
+  $('cStatus').textContent = statusText(); document.title = S.name + ' - IK Bodam';
+}
+
+
+// ---------- developer mode ----------
+const LEVELS = {
+  Beginner: 'The user is a beginner. Keep the code simple and readable, add short comments explaining each part, avoid advanced patterns.',
+  Intermediate: 'The user knows the basics. Write clean, well organized code with helpful comments on the important parts.',
+  Pro: 'The user is advanced. Write production quality code: semantic HTML, accessibility, responsive layout, smooth animations, localStorage where useful, clean modular JavaScript, good error handling.'
+};
+const TEMPLATES = {
+  'Portfolio': 'a personal portfolio website with hero section, about, skills, projects grid and contact form',
+  'Landing page': 'a modern product landing page with hero, features, pricing and FAQ',
+  'To-do app': 'a to-do list app with add, edit, delete, complete, filters and saving in localStorage',
+  'Calculator': 'a good looking calculator app with keyboard support',
+  'Game': 'a fun mobile friendly game with score, levels and touch controls',
+  'Quiz app': 'a quiz app with multiple choice questions, timer and final score',
+  'Notes app': 'a notes app with search, colors and localStorage',
+  'Chat UI': 'a chat app interface with message bubbles and typing indicator'
+};
+const LESSONS = [
+  ['HTML basics', 'HTML structure, headings, paragraphs, links, images and lists'],
+  ['CSS styling', 'CSS selectors, colors, fonts, spacing, borders and the box model'],
+  ['Layout', 'Flexbox and CSS Grid for page layouts'],
+  ['Responsive design', 'mobile first design and media queries'],
+  ['JavaScript basics', 'variables, functions, conditions and loops'],
+  ['DOM and events', 'selecting elements, click events and changing the page with JavaScript'],
+  ['Forms and input', 'forms, input validation and showing results'],
+  ['Saving data', 'localStorage to save and load data'],
+  ['Using APIs', 'fetch, JSON and showing data from a public API'],
+  ['Animations', 'CSS transitions, keyframes and smooth UI effects'],
+  ['Clean code', 'organizing JavaScript into functions and modules, naming and comments'],
+  ['Publish online', 'putting a website online with GitHub Pages step by step'],
+  ['Installable app', 'turning a website into an installable PWA with manifest and service worker'],
+  ['Play Store path', 'how to package a web app as an Android app (WebView or TWA) for the Play Store']
+];
+
+let D = store.get('bodam_dev', { level: 'Beginner', done: [] });
+let projects = store.get('bodam_projects', []);
+let proj = null, devBusy = false, lessonCode = '';
+
+function devSave() { store.set('bodam_dev', D); }
+function saveProjects() { while (!store.set('bodam_projects', projects) && projects.length > 1) projects.shift(); }
+
+function devSystem(task) {
+  return `You are ${S.name}, an expert web developer and teacher from IK Technology. ${LEVELS[D.level]} ` +
+    (task === 'build'
+      ? 'Build the complete app as ONE self-contained HTML file with inline CSS and JavaScript. External libraries are allowed only from cdnjs.cloudflare.com or cdn.jsdelivr.net. ' +
+        'Make it mobile first, responsive and visually polished. Do not use emojis in the UI unless the user asks. ' +
+        'Reply with exactly one ```html code block containing the full file, followed by at most 4 short lines: what you built and 2 ideas for next steps.'
+      : task === 'lesson'
+      ? 'Teach the requested topic. Explain clearly in short sections, then give one small working example as a single ```html code block, then a short practice task. No emojis.'
+      : 'Explain the given code clearly at the user\'s level in short sections. Do not repeat the whole code. No emojis.') +
+    ` ${LANGS[S.lang][0]}`;
+}
+function extractHtml(t) {
+  const m = t.match(/```(?:html)?\s*\n?([\s\S]*?)(```|$)/i);
+  if (m && /<\w/.test(m[1])) return m[1].trim();
+  return /^\s*<!doctype|^\s*<html/i.test(t) ? t.trim() : '';
+}
+function afterCode(t) { const i = t.lastIndexOf('```'); return i > 0 && t.indexOf('```') !== i ? t.slice(i + 3).trim() : ''; }
+
+async function devAsk(messages, onDelta) {
+  if (!S.key) throw new Error('Add your Groq API key in Settings first.');
+  const model = await ensureModel(false);
+  try { return await streamGroq(messages, model, onDelta, { max_tokens: 8000, temperature: 0.4 }); }
+  catch (e) {
+    if (!S.custom.trim() && (e.status === 404 || e.status === 400) && /model/i.test(e.message)) {
+      S.model = ''; return streamGroq(messages, await ensureModel(true), onDelta, { max_tokens: 8000, temperature: 0.4 });
+    }
+    throw new Error(friendly(e));
+  }
+}
+function setDevBusy(on, msg) {
+  devBusy = on;
+  $('dStatus').textContent = on ? msg : 'Build websites and apps';
+  ['dGen', 'dEditGo', 'dFix', 'dExplain'].forEach(id => $(id).disabled = on);
+  document.querySelectorAll('#dWork .pill, #dGen').forEach(b => b.classList.toggle('dim', on));
+}
+
+// --- preview ---
+const CATCH = '<script>window.onerror=function(m,s,l){parent.postMessage({bodamErr:String(m)+(l?" (line "+l+")":"")},"*")};' +
+  'window.addEventListener("unhandledrejection",function(e){parent.postMessage({bodamErr:"Promise error: "+(e.reason&&e.reason.message||e.reason)},"*")});<\/script>';
+function runPreview(code) {
+  $('dErr').classList.add('hide');
+  const html = /<head[^>]*>/i.test(code) ? code.replace(/<head[^>]*>/i, m => m + CATCH) : CATCH + code;
+  $('dFrame').srcdoc = html;
+}
+window.addEventListener('message', e => {
+  if (e.source === $('dFrame').contentWindow && e.data?.bodamErr) {
+    $('dErrT').textContent = 'Error: ' + e.data.bodamErr; $('dErr').classList.remove('hide');
+    proj && (proj.lastErr = e.data.bodamErr);
+  }
+});
+function showView(v) {
+  document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('dFrame').classList.toggle('hide', v !== 'preview'); $('dCode').classList.toggle('hide', v !== 'code');
+}
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => showView(b.dataset.v));
+
+// --- project ---
+function openProject(p) {
+  proj = p;
+  $('dStart').classList.add('hide'); $('dWork').classList.remove('hide');
+  $('dName').value = p.name; $('dCode').value = p.code; $('dInfo').classList.add('hide');
+  runPreview(p.code); showView('preview'); devTab('build');
+}
+function commit(code, note) {
+  if (proj.code) { proj.versions.push(proj.code); proj.versions = proj.versions.slice(-10); }
+  proj.code = code; proj.time = Date.now(); proj.lastErr = '';
+  $('dCode').value = code; runPreview(code);
+  projects = projects.filter(x => x.id !== proj.id); projects.push(proj); saveProjects();
+  if (note) { $('dInfo').innerHTML = fmt(note); $('dInfo').classList.remove('hide'); }
+}
+async function generate(messages, label) {
+  setDevBusy(true, label);
+  showView('code'); $('dInfo').classList.add('hide');
+  const before = $('dCode').value;
+  try {
+    const full = await devAsk(messages, part => { $('dCode').value = extractHtml(part) || part; $('dCode').scrollTop = 1e9; });
+    const code = extractHtml(full);
+    if (!code) throw new Error('No code came back. Try describing it again.');
+    commit(code, afterCode(full)); showView('preview');
+  } catch (e) {
+    $('dCode').value = before; showView('preview'); toast(e.message);
+  } finally { setDevBusy(false); }
+}
+$('dGen').onclick = () => {
+  const idea = $('dIdea').value.trim();
+  if (!idea) return toast('Describe what you want to build');
+  const name = idea.split(/\s+/).slice(0, 4).join(' ');
+  proj = { id: Date.now().toString(), name: name.charAt(0).toUpperCase() + name.slice(1), idea, code: '', versions: [], time: Date.now(), level: D.level };
+  $('dStart').classList.add('hide'); $('dWork').classList.remove('hide'); $('dName').value = proj.name;
+  $('dCode').value = ''; $('dFrame').srcdoc = '';
+  generate([{ role: 'system', content: devSystem('build') }, { role: 'user', content: 'Build this: ' + idea }], 'Building...');
+};
+function applyChange(req) {
+  if (!proj || devBusy) return;
+  generate([
+    { role: 'system', content: devSystem('build') },
+    { role: 'user', content: `Here is my current app:\n\`\`\`html\n${$('dCode').value}\n\`\`\`\n\nChange request: ${req}\n\nReturn the complete updated file.` }
+  ], 'Updating...');
+}
+$('dEditGo').onclick = () => { const t = $('dEdit').value.trim(); if (!t) return; $('dEdit').value = ''; applyChange(t); };
+$('dEdit').onkeydown = e => { if (e.key === 'Enter') $('dEditGo').click(); };
+$('dFix').onclick = () => applyChange('Fix this error: ' + (proj?.lastErr || $('dErrT').textContent) + '. Keep everything else the same.');
+$('dRun').onclick = () => { if (!proj) return; const c = $('dCode').value; if (c !== proj.code) commit(c); else runPreview(c); showView('preview'); };
+$('dUndo').onclick = () => {
+  if (!proj?.versions.length) return toast('Nothing to undo');
+  proj.code = proj.versions.pop(); $('dCode').value = proj.code; runPreview(proj.code); saveProjects(); toast('Undone');
+};
+$('dCopy').onclick = () => { navigator.clipboard?.writeText($('dCode').value); toast('Code copied'); };
+$('dDown').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([$('dCode').value], { type: 'text/html' }));
+  a.download = ($('dName').value.trim() || 'app').replace(/[^\w-]+/g, '-').toLowerCase() + '.html';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+$('dFull').onclick = () => window.open(URL.createObjectURL(new Blob([$('dCode').value], { type: 'text/html' })), '_blank');
+$('dExplain').onclick = async () => {
+  if (!proj || devBusy) return;
+  setDevBusy(true, 'Explaining...'); const box = $('dInfo'); box.classList.remove('hide'); box.textContent = '';
+  try {
+    await devAsk([{ role: 'system', content: devSystem('explain') },
+      { role: 'user', content: 'Explain how this code works:\n```html\n' + $('dCode').value + '\n```' }], part => box.innerHTML = fmt(part));
+  } catch (e) { box.textContent = e.message; } finally { setDevBusy(false); }
+};
+$('dName').onchange = () => { if (proj) { proj.name = $('dName').value.trim() || proj.name; saveProjects(); } };
+$('dNew').onclick = () => { proj = null; $('dWork').classList.add('hide'); $('dStart').classList.remove('hide'); $('dIdea').value = ''; $('dIdea').focus(); };
+$('dLevel').onchange = () => { D.level = $('dLevel').value; devSave(); };
+$('dChips').innerHTML = Object.keys(TEMPLATES).map(k => `<button class="chip">${k}</button>`).join('');
+$('dChips').querySelectorAll('.chip').forEach(c => c.onclick = () => { $('dIdea').value = TEMPLATES[c.textContent]; });
+
+// --- learn ---
+function renderLessons() {
+  $('lList').innerHTML = LESSONS.map(([t, d], i) =>
+    `<button class="lesson ${D.done.includes(i) ? 'done' : ''}" data-i="${i}"><span class="num">${i + 1}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('');
+  $('lList').querySelectorAll('.lesson').forEach(b => b.onclick = () => lesson(+b.dataset.i));
+}
+async function lesson(i) {
+  if (devBusy) return;
+  const box = $('lInfo'); box.classList.remove('hide'); box.textContent = ''; $('lOpen').classList.add('hide');
+  $('dt-learn').scrollTop = 0;
+  setDevBusy(true, 'Preparing lesson ' + (i + 1) + '...');
+  try {
+    const full = await devAsk([{ role: 'system', content: devSystem('lesson') },
+      { role: 'user', content: `Lesson ${i + 1}: ${LESSONS[i][0]} - ${LESSONS[i][1]}.` }], part => box.innerHTML = fmt(part));
+    lessonCode = extractHtml(full);
+    if (lessonCode) $('lOpen').classList.remove('hide');
+    if (!D.done.includes(i)) { D.done.push(i); devSave(); renderLessons(); }
+    $('lOpen').dataset.i = i;
+  } catch (e) { box.textContent = e.message; } finally { setDevBusy(false); }
+}
+$('lOpen').onclick = () => {
+  const i = +$('lOpen').dataset.i;
+  const p = { id: Date.now().toString(), name: 'Lesson ' + (i + 1) + ' - ' + LESSONS[i][0], code: '', versions: [], time: Date.now(), level: D.level };
+  proj = p; commit(lessonCode); openProject(p);
+};
+
+// --- projects list ---
+function renderProjects() {
+  const L = $('pList');
+  if (!projects.length) { L.innerHTML = '<p class="empty">No projects yet. Build something in the Build tab.</p>'; return; }
+  L.innerHTML = '';
+  [...projects].reverse().forEach(p => {
+    const d = document.createElement('div'); d.className = 'hitem';
+    d.innerHTML = `<button class="x"><b>${esc(p.name)}</b><small>${new Date(p.time).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} - ${esc(p.level || '')}</small></button>
+      <button class="del" title="Delete"><svg><use href="#i-del"/></svg></button>`;
+    d.querySelector('.x').onclick = () => openProject(p);
+    d.querySelector('.del').onclick = () => {
+      if (!confirm('Delete this project?')) return;
+      projects = projects.filter(x => x.id !== p.id); saveProjects();
+      if (proj?.id === p.id) $('dNew').click();
+      renderProjects();
+    };
+    L.appendChild(d);
+  });
+}
+
+function devTab(t) {
+  document.querySelectorAll('[data-dt]').forEach(b => b.classList.toggle('on', b.dataset.dt === t));
+  document.querySelectorAll('.dpage').forEach(p => p.classList.toggle('on', p.id === 'dt-' + t));
+  if (t === 'learn') renderLessons();
+  if (t === 'projects') renderProjects();
+}
+document.querySelectorAll('[data-dt]').forEach(b => b.onclick = () => devTab(b.dataset.dt));
+$('dLevel').value = D.level;
+
+
+// ---------- animated orb ----------
+const orbs = [];
+let micLevel = 0, vstate = 'off', voiceOn = false, vPaused = false, vSpeakFin = null;
+function makeOrb(canvas, size, getLevel, getSpeed) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = canvas.height = Math.round(size * dpr);
+  canvas.style.width = canvas.style.height = size + 'px';
+  const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+  const o = { canvas, ctx, size, level: 0, tt: Math.random() * 10, getLevel, getSpeed };
+  orbs.push(o); return o;
+}
+function drawOrb(o) {
+  const { ctx, size } = o, c = size / 2, t = o.tt;
+  o.level += ((o.getLevel ? o.getLevel(t) : 0) - o.level) * 0.15;
+  const L = o.level, R = size * 0.28 * (1 + L * 0.2), steps = size > 120 ? 140 : 70;
+  ctx.clearRect(0, 0, size, size);
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineWidth = Math.max(1, size / 170);
+  ctx.shadowBlur = size / 20;
+  const baseHue = (THEMES[S.theme] || THEMES.Cyan).hue, rings = ORB_RINGS[S.orb] || 7;
+  for (let i = 0; i < rings; i++) {
+    const ph = i * 0.9, sp = 0.55 + i * 0.09, k = 3 + (i % 3), hue = baseHue + i * 5;
+    const rot = i * 0.45 + t * 0.12 * (i % 2 ? 1 : -1);
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    ctx.strokeStyle = `hsla(${hue},95%,${60 + i * 2}%,0.8)`;
+    ctx.shadowColor = `hsla(${hue},100%,60%,0.9)`;
+    ctx.beginPath();
+    for (let s = 0; s <= steps; s++) {
+      const a = s / steps * Math.PI * 2;
+      const w = (0.09 + L * 0.25) * Math.sin(k * a + t * sp + ph) + 0.05 * Math.sin((k + 2) * a - t * sp * 1.3 + ph * 2);
+      const r = R * (1 + w), px = r * Math.cos(a) * 1.15, py = r * Math.sin(a) * 0.8;
+      const x = c + px * cr - py * sr, y = c + px * sr + py * cr;
+      s ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.closePath(); ctx.stroke();
+  }
+  ctx.globalCompositeOperation = 'source-over'; ctx.shadowBlur = 0;
+}
+let lastTs = 0;
+function orbFrame(ts) {
+  const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0); lastTs = ts;
+  for (const o of orbs) {
+    if (voiceOn && !vMinimized && o.canvas.id !== 'vCanvas') continue;
+    if (!o.canvas.offsetParent) continue;
+    o.tt += dt * (o.getSpeed ? o.getSpeed() : 1);
+    drawOrb(o);
+  }
+  requestAnimationFrame(orbFrame);
+}
+const pulse = t => 0.3 + 0.3 * Math.abs(Math.sin(t * 6.5)) * (0.6 + 0.4 * Math.abs(Math.sin(t * 2.1)));
+let vMinimized = false;
+const vLevel = t => vstate === 'listening' ? micLevel : vstate === 'speaking' ? pulse(t) : vstate === 'thinking' ? 0.15 + 0.08 * Math.sin(t * 5) : 0.04;
+const vSpeed = () => vstate === 'thinking' ? 3 : vstate === 'speaking' ? 1.6 : 1;
+const idleLevel = () => listening ? micLevel : 0.03;
+makeOrb($('homeOrb'), 210, idleLevel);
+makeOrb($('navCanvas'), 50, idleLevel);
+makeOrb($('vCanvas'), Math.min(300, window.innerWidth - 60), vLevel, vSpeed);
+makeOrb($('miniCanvas'), 34, vLevel, vSpeed);
+makeOrb($('setOrb'), 150, () => 0.05);
+makeOrb($('lookOrb'), 160, () => 0.12);
+requestAnimationFrame(orbFrame);
+
+// ---------- voice conversation mode ----------
+function setV(state) {
+  vstate = state;
+  $('vState').textContent = vPaused && state === 'idle' ? 'Paused' :
+    { listening: 'Listening...', thinking: 'Thinking...', speaking: 'Speaking...', idle: 'Tap the orb to talk' }[state] || '';
+  const labels = { listening: 'Listening...', thinking: S.name + ' is thinking...', speaking: S.name + ' is speaking...', idle: vPaused ? 'Muted' : 'Tap the orb to talk' };
+  $('vState').textContent = labels[state] || '';
+  $('vMiniT').textContent = labels[state] || '';
+  $('vMuteL').textContent = vPaused ? 'Unmute' : 'Mute';
+  $('vMute').classList.toggle('off', vPaused);
+  $('voice').dataset.state = state;
+}
+function openVoice() {
+  if (!S.key) { toast('Add your Groq API key in Settings first'); return go('settings'); }
+  if (!canRecord()) return toast('Voice mode is not supported in this browser. Use Chrome.');
+  if (voiceOn && vMinimized) return restoreVoice();
+  if (busy) return toast('Please wait, still replying...');
+  $('vName').textContent = S.name;
+  voiceOn = true; vMinimized = false; vPaused = false;
+  $('vYou').textContent = ''; $('vBot').textContent = '';
+  $('voice').classList.remove('hide');
+  if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
+  voiceListen();
+}
+function closeVoice() {
+  stopCam();
+  voiceOn = false; vPaused = false;
+  if (listening) stopRecording(true);
+  stopSpeech();
+  vSpeakFin?.();
+  vstate = 'off'; vMinimized = false;
+  $('voice').classList.add('hide'); $('vMini').classList.add('hide');
+}
+function voiceListen() {
+  if (!voiceOn || vPaused) return;
+  setV('listening');
+  startRecording();
+}
+function voiceNoSpeech() { if (voiceOn) setV('idle'); }
+async function voiceGotText(text) {
+  if (!voiceOn) return;
+  if (!text) return voiceNoSpeech();
+  $('vYou').textContent = text; $('vBot').textContent = '';
+  setV('thinking');
+  if (camOn) { const f = grabFrame(); if (f) pendingImg = f; }
+  const ans = await handle(text, true, part => { $('vBot').textContent = stripTags(part).replace(/```[\s\S]*?(```|$)/g, '[code in chat] ').slice(-260); });
+  if (!voiceOn) return;
+  if (ans) {
+    $('vBot').textContent = ans.replace(/```[\s\S]*?```/g, '[code in chat] ').slice(0, 320);
+    setV('speaking');
+    await speakAsync(ans);
+  }
+  if (voiceOn && !vPaused) voiceListen(); else if (voiceOn) setV('idle');
+}
+function speakAsync(text) {
+  return new Promise(res => {
+    let done = false;
+    const fin = () => { if (done) return; done = true; vSpeakFin = null; res(); };
+    vSpeakFin = fin; stopSpeech();
+    speakAny(text).then(fin, fin);
+  });
+}
+$('vTap').onclick = () => {
+  if (vstate === 'listening') stopRecording(false);
+  else if (vstate === 'speaking') { stopSpeech(); vSpeakFin?.(); }
+  else if (vstate === 'idle') { vPaused = false; voiceListen(); }
+};
+$('vMute').onclick = () => {
+  vPaused = !vPaused;
+  if (vPaused) {
+    if (listening) stopRecording(true);
+    stopSpeech();
+    vSpeakFin?.(); setV('idle');
+  } else voiceListen();
+};
+function minimizeVoice() { vMinimized = true; $('voice').classList.add('hide'); $('vMini').classList.remove('hide'); }
+function restoreVoice() { vMinimized = false; $('vMini').classList.add('hide'); $('voice').classList.remove('hide'); }
+// ---------- live camera (Gemini Live style) ----------
+let camOn = false, camStream = null, camFacing = 'environment';
+async function startCam() {
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: camFacing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  } catch { toast('Allow camera access in browser settings.'); return false; }
+  const v = $('vCam'); v.srcObject = camStream; v.classList.toggle('mirror', camFacing === 'user');
+  try { await v.play(); } catch {}
+  return true;
+}
+function stopCam() {
+  camStream?.getTracks().forEach(t => t.stop()); camStream = null; camOn = false;
+  $('vCam').srcObject = null; $('vCam').classList.add('hide');
+  $('voice').classList.remove('cam'); $('vFlip').classList.add('hide'); $('vCamBtn').classList.remove('on');
+}
+async function toggleCam() {
+  if (camOn) return stopCam();
+  if (!(await startCam())) return;
+  camOn = true;
+  $('vCam').classList.remove('hide'); $('voice').classList.add('cam');
+  $('vFlip').classList.remove('hide'); $('vCamBtn').classList.add('on');
+  visionModel().then(m => { if (!m) toast('Camera: no image model on Groq right now. I will answer by voice only.'); }).catch(() => {});
+}
+$('vCamBtn').onclick = toggleCam;
+$('vFlip').onclick = async () => {
+  if (!camOn) return;
+  camFacing = camFacing === 'environment' ? 'user' : 'environment';
+  camStream?.getTracks().forEach(t => t.stop());
+  if (!(await startCam())) stopCam();
+};
+function grabFrame() {
+  const v = $('vCam');
+  if (!v.videoWidth) return null;
+  const shot = max => {
+    const k = Math.min(1, max / Math.max(v.videoWidth, v.videoHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+    const x = c.getContext('2d');
+    if (camFacing === 'user') { x.translate(c.width, 0); x.scale(-1, 1); }
+    x.drawImage(v, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82);
+  };
+  return { full: shot(1024), thumb: shot(320) };
+}
+$('vEnd').onclick = closeVoice; $('vClose').onclick = minimizeVoice; $('vMin').onclick = minimizeVoice; $('vMini').onclick = restoreVoice;
+$('navOrb').onclick = openVoice;
+
+
+// ---------- quick actions menu ----------
+const backTo = {};
+function openScreen(name) { const cur = document.querySelector('.screen.on')?.id || 'home'; if (cur !== name) backTo[name] = cur; go(name); }
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => go(backTo[b.closest('.screen').id] || 'home'));
+$('menuBtn').onclick = () => { document.querySelectorAll('.aname').forEach(e => e.textContent = S.name); openScreen('menu'); };
+document.querySelectorAll('[data-act]').forEach(c => c.onclick = () => {
+  const a = c.dataset.act;
+  if (a === 'build') { openScreen('dev'); devTab('build'); if (proj) $('dNew').click(); $('dIdea').focus(); return startDictation($('dIdea')); }
+  if (a === 'sketch') { openScreen('sketch'); if (!skImg) $('skFile').click(); return; }
+  if (a === 'talk') return openVoice();
+  if (a === 'camera') { openVoice(); if (voiceOn && !camOn) toggleCam(); return; }
+  if (a === 'photo') return $('file').click();
+  if (a === 'apps') { loadSettingsForm(); return openScreen('sp-apps'); }
+  if (a === 'learn') { openScreen('dev'); return devTab('learn'); }
+  if (a === 'projects') { openScreen('dev'); return devTab('projects'); }
+});
+
+// ---------- dictation into a text box ----------
+let dictateTarget = null;
+function startDictation(el) {
+  if (listening) { stopRecording(false); return; }
+  if (!S.key || !canRecord()) return;
+  dictateTarget = el;
+  el.dataset.ph = el.dataset.ph || el.placeholder;
+  el.placeholder = 'Listening... speak now';
+  startRecording();
+}
+function finishDictation(text) {
+  const el = dictateTarget; dictateTarget = null;
+  el.placeholder = el.dataset.ph || '';
+  if (text) { el.value = (el.value + ' ' + text).trim(); el.focus(); } else toast('Did not catch that. Try again.');
+}
+$('dMic').onclick = () => startDictation($('dIdea'));
+
+// ---------- sketch a photo (offline) ----------
+let skImg = null, skStyle = 'pencil', skResult = '';
+$('skPick').onclick = $('skNew').onclick = () => $('skFile').click();
+$('skFile').onchange = e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  const img = new Image();
+  img.onload = () => { skImg = img; renderSketch(); URL.revokeObjectURL(img.src); };
+  img.onerror = () => toast('Could not open this image.');
+  img.src = URL.createObjectURL(f);
+};
+document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
+  skStyle = b.dataset.st;
+  document.querySelectorAll('[data-st]').forEach(x => x.classList.toggle('on', x === b));
+  if (skImg) renderSketch();
+});
+function layer(img, w, h, filter) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.filter = filter; x.drawImage(img, 0, 0, w, h);
+  return x.getImageData(0, 0, w, h).data;
+}
+function renderSketch() {
+  const max = 1400, k = Math.min(1, max / Math.max(skImg.width, skImg.height));
+  const w = Math.round(skImg.width * k), h = Math.round(skImg.height * k);
+  const out = $('skCanvas'); out.width = w; out.height = h;
+  const ctx = out.getContext('2d');
+  if (!('filter' in ctx)) return toast('Sketch needs Chrome on Android.');
+  const blur = Math.max(2, Math.round(Math.max(w, h) / (skStyle === 'charcoal' ? 90 : skStyle === 'ink' ? 260 : 140)));
+  const G = layer(skImg, w, h, 'grayscale(1)');
+  const B = layer(skImg, w, h, `grayscale(1) invert(1) blur(${blur}px)`);
+  const C = skStyle === 'color' ? layer(skImg, w, h, 'saturate(1.3)') : null;
+  const res = ctx.createImageData(w, h), d = res.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const g = G[i], b = B[i];
+    let v = b >= 255 ? 255 : Math.min(255, (g * 255) / (255 - b));
+    if (skStyle === 'pencil') v = 255 - (255 - v) * 1.35;
+    if (skStyle === 'charcoal') v = 255 - (255 - v * (0.55 + g / 570)) * 1.6;
+    if (skStyle === 'ink') v = v < 236 ? Math.max(0, v * 0.35) : 255;
+    v = Math.max(0, Math.min(255, v));
+    if (C) {
+      const t = v / 255;
+      d[i] = C[i] * 0.55 * t + 255 * 0.45 * t; d[i + 1] = C[i + 1] * 0.55 * t + 255 * 0.45 * t; d[i + 2] = C[i + 2] * 0.55 * t + 255 * 0.45 * t;
+    } else { d[i] = d[i + 1] = d[i + 2] = v; }
+    d[i + 3] = 255;
+  }
+  ctx.putImageData(res, 0, 0);
+  skResult = out.toDataURL('image/jpeg', 0.92);
+  out.classList.remove('hide'); $('skPick').classList.add('hide'); $('skTools').classList.remove('hide');
+}
+function showOrig(on) {
+  if (!skImg) return;
+  const out = $('skCanvas'), ctx = out.getContext('2d');
+  if (on) ctx.drawImage(skImg, 0, 0, out.width, out.height);
+  else { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0); im.src = skResult; }
+}
+$('skOrig').onpointerdown = () => showOrig(true);
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('skOrig').addEventListener(ev, () => showOrig(false)));
+$('skDown').onclick = () => {
+  if (!skResult) return;
+  const a = document.createElement('a'); a.href = skResult; a.download = 'bodam-sketch-' + skStyle + '.jpg'; a.click();
+};
+$('skAsk').onclick = async () => {
+  if (!skResult) return;
+  const r = await fetch(skResult), blob = await r.blob();
+  const f = new File([blob], 'sketch.jpg', { type: 'image/jpeg' });
+  clearImage(); pendingImg = { full: await loadImage(f, 1024), thumb: await loadImage(f, 320) };
+  $('pvImg').src = pendingImg.thumb; $('preview').classList.add('on');
+  go('chat'); $('cInput').placeholder = 'Ask about this sketch...'; $('cInput').focus();
+};
+$('skTools').classList.add('hide');
+
+
+// ---------- settings hub ----------
+const THEMES = {
+  Cyan:   { acc: '#22d3ee', acc2: '#38bdf8', user: '#0e7490', hue: 208 },
+  Purple: { acc: '#a78bfa', acc2: '#c084fc', user: '#6d28d9', hue: 262 },
+  Green:  { acc: '#34d399', acc2: '#4ade80', user: '#047857', hue: 150 },
+  Orange: { acc: '#fb923c', acc2: '#fbbf24', user: '#c2410c', hue: 28 },
+  Pink:   { acc: '#f472b6', acc2: '#fb7185', user: '#be185d', hue: 330 }
+};
+const ORB_RINGS = { rings: 7, calm: 4, energy: 10 };
+if (!THEMES[S.theme]) S.theme = 'Cyan';
+if (!ORB_RINGS[S.orb]) S.orb = 'rings';
+
+function applyTheme() {
+  const t = THEMES[S.theme], r = document.documentElement.style;
+  r.setProperty('--acc', t.acc); r.setProperty('--acc2', t.acc2); r.setProperty('--user', t.user);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#070b14');
+}
+function saveSettings(quiet) {
+  S = { ...S, name: $('sName').value.trim() || 'Bodam', pers: $('sPers').value, lang: $('sLang').value, style: $('sStyle').value,
+        key: $('sKey').value.trim(), model: $('sModel').value, custom: $('sCustom').value, voice: $('sVoice').checked,
+        voiceName: $('sVoiceName').value, speed: +$('sSpeed').value, auto: $('sAuto').checked,
+        engine: $('sEngine').value, user: $('sUser').value.trim(), memOn: $('sMem').checked, orb: $('sOrb').value, vtype: $('sVtype').value, hd: $('sHd').checked };
+  store.set('bodam_settings', S); applyName(); refreshSummaries();
+  if (!quiet) toast('Saved');
+}
+['sName', 'sPers', 'sLang', 'sStyle', 'sKey', 'sModel', 'sCustom', 'sVoice', 'sVoiceName', 'sSpeed', 'sAuto', 'sEngine', 'sUser', 'sMem', 'sOrb', 'sVtype', 'sHd']
+  .forEach(id => $(id).addEventListener('change', () => saveSettings(id === 'sSpeed' || id === 'sOrb' || id === 'sVtype')));
+
+function refreshSummaries() {
+  $('pcName').textContent = S.name;
+  $('bConn').textContent = S.key ? 'Ready' : 'Needed';
+  $('bConn').className = 'badge ' + (S.key ? 'ok' : 'warn');
+  $('sumVoice').textContent = `${({ female: 'Female', male: 'Male', deep: 'Deep', auto: 'Default' })[S.vtype] || 'Female'}${S.hd ? ' HD' : ''} · ${S.lang} · ${S.speed}x`;
+  $('sumApps').textContent = S.ghToken ? 'GitHub connected · Instagram, YouTube' : 'GitHub, Instagram, YouTube';
+  const n = history.filter(c => c.messages.length).length;
+  $('sumChats').textContent = `${n} saved chat${n === 1 ? '' : 's'} · ${memory.length} memor${memory.length === 1 ? 'y' : 'ies'}`;
+  $('sumChats2').textContent = `${n} saved chat${n === 1 ? '' : 's'}`;
+  $('sumLook').textContent = `Dark · ${S.theme} · ${$('sOrb').selectedOptions[0]?.text || 'Classic rings'}`;
+  $('pName').textContent = S.user || 'You';
+  renderAvatar();
+}
+function renderAvatar() {
+  const logo = document.querySelector('.logoimg')?.src || '';
+  const html = S.avatar ? `<img src="${S.avatar}" alt="">` : `<img src="${logo}" alt="" class="logo-av">`;
+  $('avSmall').innerHTML = html; $('avBig').innerHTML = html;
+}
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
+  loadSettingsForm(); openScreen(b.dataset.open);
+  if (b.dataset.open === 'sp-perm') checkMic();
+});
+const _go = go;
+go = function (name) { _go(name); if (name === 'settings') { refreshSummaries(); checkMic(); } };
+
+// connections
+$('testKey').onclick = async () => {
+  saveSettings(true);
+  if (!S.key) return toast('Paste your Groq API key first');
+  $('testKey').textContent = 'TESTING...';
+  try { const ids = await fetchAllModels(); fillModels(ids); toast('Connected. ' + chatModels(ids).length + ' models available'); }
+  catch (e) { toast(e.message); }
+  finally { $('testKey').textContent = 'TEST CONNECTION'; refreshSummaries(); }
+};
+$('testVoice').onclick = () => { saveSettings(true); speak(`Hi${S.user ? ' ' + S.user : ''}, I am ${S.name}. This is how I sound.`, true); };
+
+// chats
+$('openHist').onclick = () => go('history');
+$('exportChats').onclick = () => {
+  const txt = history.map(c => `=== ${c.title} (${new Date(c.time).toLocaleString('en-IN')}) ===\n` +
+    c.messages.map(m => (m.role === 'user' ? 'You: ' : S.name + ': ') + m.text).join('\n')).join('\n\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt || 'No chats'], { type: 'text/plain' }));
+  a.download = 'bodam-chats.txt'; a.click();
+};
+$('clearChats').onclick = () => {
+  if (!confirm('Delete all chats?')) return;
+  history = []; store.set('bodam_history', []); newChat(); refreshSummaries(); toast('Chats deleted');
+};
+
+// look & feel
+$('themes').innerHTML = Object.entries(THEMES).map(([k, t]) =>
+  `<button class="theme" data-th="${k}"><i style="background:${t.acc}"></i>${k}</button>`).join('');
+function markTheme() { document.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', b.dataset.th === S.theme)); }
+document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => {
+  S.theme = b.dataset.th; store.set('bodam_settings', S); applyTheme(); markTheme(); refreshSummaries();
+});
+
+// permissions
+async function checkMic() {
+  let st = 'prompt';
+  try { st = (await navigator.permissions.query({ name: 'microphone' })).state; } catch {}
+  const map = { granted: ['Allowed', 'ok', 'Bodam can hear you'], denied: ['Blocked', 'warn', 'Blocked in browser settings'], prompt: ['Ask', 'warn', 'Tap to allow'] };
+  const [b, c, t] = map[st] || map.prompt;
+  $('micBadge').textContent = b; $('micBadge').className = 'badge ' + c; $('micState').textContent = t;
+  $('bMic').textContent = b; $('bMic').className = 'badge ' + c;
+}
+$('permMic').onclick = async () => {
+  try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }); s.getTracks().forEach(t => t.stop()); toast('Microphone allowed'); }
+  catch { toast('Microphone is blocked. Allow it from the lock icon in Chrome.'); }
+  checkMic();
+};
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('installState').textContent = 'Ready to install'; });
+$('permInstall').onclick = async () => {
+  if (installEvt) { installEvt.prompt(); installEvt = null; return; }
+  toast('In Chrome menu, tap "Add to Home screen"');
+};
+
+// privacy
+$('whatStored').onclick = () => {
+  const size = k => { try { return ((localStorage.getItem(k) || '').length / 1024).toFixed(1) + ' KB'; } catch { return '-'; } };
+  $('storedInfo').innerHTML =
+    `<b>On this phone (browser storage)</b>\n- Settings and API key: ${size('bodam_settings')}\n- Chats: ${size('bodam_history')}\n- Memory: ${size('bodam_memory')}\n- Developer projects: ${size('bodam_projects')}\n\n` +
+    `<b>Sent to Groq to get a reply</b>\n- Your messages and recent chat\n- Voice clips (turned into text)\n- Images you ask about\n\nNothing is sent to IK Technology.`;
+  $('storedInfo').classList.toggle('hide');
+};
+$('clearAllData').onclick = () => {
+  if (!confirm('Erase all Bodam data on this phone (key, chats, memory, projects, settings)?')) return;
+  try { Object.keys(localStorage).filter(k => k.startsWith('bodam_')).forEach(k => localStorage.removeItem(k)); } catch {}
+  location.reload();
+};
+
+// profile photo
+$('avPick').onclick = $('avBig').onclick = () => $('avFile').click();
+$('avFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { S.avatar = await loadImage(f, 240); store.set('bodam_settings', S); renderAvatar(); toast('Photo updated'); }
+  catch (err) { toast(err.message); }
+};
+$('avReset').onclick = () => { delete S.avatar; store.set('bodam_settings', S); renderAvatar(); };
+
+applyTheme(); markTheme();
+
+// ---------- start ----------
+function sendFrom(inp) { const t = inp.value; inp.value = ''; handle(t); }
+$('hSend').onclick = () => sendFrom($('hInput'));
+$('cSend').onclick = () => sendFrom($('cInput'));
+$('hInput').onkeydown = e => { if (e.key === 'Enter') sendFrom($('hInput')); };
+$('cInput').onkeydown = e => { if (e.key === 'Enter') sendFrom($('cInput')); };
+$('orb').onclick = () => openVoice(); $('cMic').onclick = listen;
+$('newChat').onclick = newChat;
+document.querySelectorAll('.quick button').forEach(b => b.onclick = () => {
+  if (b.dataset.q === 'image') return $('file').click();
+  if (b.dataset.q === 'sketch') { openScreen('sketch'); if (!skImg) $('skFile').click(); return; }
+  go('chat');
+  $('cInput').value = { chat: '', code: 'Write code for: ' }[b.dataset.q];
+  $('cInput').focus();
+});
+$('yr').textContent = new Date().getFullYear();
+
+applyName(); newChat();
+if (!S.key) setTimeout(() => toast('First add your Groq API key in Settings'), 800);
+if (S.auto) setTimeout(openVoice, 600);
+
+// ---------- connected apps: GitHub ----------
+const GH = 'https://api.github.com';
+let ghRepos = [];
+async function gh(path, opt = {}) {
+  const r = await fetch(GH + path, { ...opt, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + S.ghToken, ...(opt.headers || {}) } });
+  if (r.status === 404 && opt.allow404) return null;
+  if (!r.ok) {
+    let m = ''; try { m = (await r.json()).message || ''; } catch {}
+    throw new Error(r.status === 401 ? 'GitHub token is wrong or expired.' : r.status === 403 ? 'Token has no write access to this repo. ' + m : 'GitHub error ' + r.status + ': ' + m);
+  }
+  return r.status === 204 ? null : r.json();
+}
+function ghShow() {
+  const on = !!S.ghToken && ghRepos.length > 0;
+  $('ghBox').classList.toggle('hide', !on);
+  $('ghState').textContent = on ? 'Connected as ' + (S.ghUser || '') : S.ghToken ? 'Token saved' : 'Not connected';
+  if (S.ghToken && !ghRepos.length && !ghShow.busy) { ghShow.busy = true; ghLoad().catch(() => {}).finally(() => ghShow.busy = false); }
+}
+async function ghLoad() {
+  const me = await gh('/user'); S.ghUser = me.login;
+  ghRepos = (await gh('/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator')).filter(r => r.permissions?.push !== false);
+  $('ghRepo').innerHTML = ghRepos.map(r => `<option value="${esc(r.full_name)}">${esc(r.full_name)}</option>`).join('');
+  if (S.ghRepo && ghRepos.some(r => r.full_name === S.ghRepo)) $('ghRepo').value = S.ghRepo;
+  store.set('bodam_settings', S); ghShow(); refreshSummaries();
+}
+$('ghConnect').onclick = async () => {
+  S.ghToken = $('ghToken').value.trim(); ghRepos = [];
+  if (!S.ghToken) return toast('Paste your GitHub token first');
+  $('ghConnect').textContent = 'CONNECTING...';
+  try { await ghLoad(); toast('GitHub connected. ' + ghRepos.length + ' repos'); }
+  catch (e) { toast(e.message); }
+  finally { $('ghConnect').textContent = 'CONNECT GITHUB'; }
+};
+$('ghRepo').onchange = () => { S.ghRepo = $('ghRepo').value; store.set('bodam_settings', S); };
+$('ghOut').onclick = () => { delete S.ghToken; delete S.ghUser; ghRepos = []; $('ghToken').value = ''; store.set('bodam_settings', S); ghShow(); refreshSummaries(); toast('GitHub disconnected'); };
+$('ghPick').onclick = () => $('ghFile').click();
+function fileB64(f) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error('Could not read ' + f.name)); r.readAsDataURL(f); });
+}
+async function ghUpload(repo, path, b64, msg) {
+  const enc = path.split('/').map(encodeURIComponent).join('/');
+  const old = await gh(`/repos/${repo}/contents/${enc}`, { allow404: true });
+  return gh(`/repos/${repo}/contents/${enc}`, { method: 'PUT', body: JSON.stringify({ message: msg, content: b64, ...(old?.sha ? { sha: old.sha } : {}) }) });
+}
+$('ghFile').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  const repo = $('ghRepo').value; S.ghRepo = repo; store.set('bodam_settings', S);
+  const dir = $('ghPath').value.trim().replace(/^\/+|\/+$/g, '');
+  const msg = $('ghMsg').value.trim() || 'Upload from IK Bodam';
+  const log = $('ghLog'); log.textContent = '';
+  for (const f of files) {
+    if (f.size > 40 * 1024 * 1024) { log.textContent += `${f.name}: too big (max 40 MB here)\n`; continue; }
+    log.textContent += `${f.name}: uploading...\n`;
+    try {
+      const out = await ghUpload(repo, (dir ? dir + '/' : '') + f.name, await fileB64(f), msg);
+      log.textContent = log.textContent.replace(`${f.name}: uploading...`, `${f.name}: done`);
+      log.dataset.last = out?.content?.html_url || '';
+    } catch (err) { log.textContent = log.textContent.replace(`${f.name}: uploading...`, `${f.name}: ${err.message}`); }
+  }
+  toast('Upload finished');
+};
+
+// ---------- connected apps: share to Instagram / YouTube ----------
+let shFileObj = null;
+$('shPick').onclick = () => $('shFile').click();
+$('shFile').onchange = e => {
+  shFileObj = e.target.files[0] || null; e.target.value = '';
+  $('shInfo').textContent = shFileObj ? `${shFileObj.name} (${(shFileObj.size / 1048576).toFixed(1)} MB)` : '';
+};
+$('shAi').onclick = async () => {
+  const idea = $('shIdea').value.trim() || (shFileObj ? shFileObj.name : '');
+  if (!idea) return toast('Write what the post is about');
+  if (!S.key) return toast('Add your Groq API key in Settings');
+  $('shAi').textContent = 'Writing...'; $('shCap').value = '';
+  try {
+    const model = await ensureModel(false);
+    await streamGroq([{ role: 'system', content: 'You write social media posts. Plain text, no emoji. Give: a YouTube title (max 90 characters), then a short catchy caption for Instagram and YouTube description (2 to 4 lines), then 10 to 15 relevant hashtags on one line. Use the same language style as the user (Hinglish in Roman letters if they write Hinglish).' },
+      { role: 'user', content: idea }], model, d => { $('shCap').value = d; });
+  } catch (err) { toast(friendly(err)); }
+  finally { $('shAi').textContent = 'Write caption with AI'; }
+};
+$('shCopy').onclick = async () => {
+  const t = $('shCap').value.trim(); if (!t) return toast('Caption is empty');
+  try { await navigator.clipboard.writeText(t); toast('Caption copied'); } catch { $('shCap').select(); document.execCommand('copy'); toast('Caption copied'); }
+};
+$('shShare').onclick = async () => {
+  if (!shFileObj) return toast('Choose a video or photo first');
+  const text = $('shCap').value.trim();
+  if (text) { try { await navigator.clipboard.writeText(text); } catch {} }
+  const data = { files: [shFileObj], ...(text ? { text } : {}) };
+  if (!navigator.canShare || !navigator.canShare({ files: [shFileObj] })) return toast('Sharing files needs Chrome on Android. Use Open Instagram or YouTube Studio.');
+  try { await navigator.share(data); toast(text ? 'Caption copied too. Paste it in the app.' : 'Shared'); }
+  catch (err) { if (err.name !== 'AbortError') { try { await navigator.share({ files: [shFileObj] }); } catch {} } }
+};
+</script>
+</body>
+</html>
