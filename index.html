@@ -715,10 +715,13 @@ async function ensureModel(force) {
   S.model = best; store.set('bodam_settings', S);
   return best;
 }
-async function visionModel() {
-  if (!allModels.length) await fetchAllModels();
-  return allModels.find(i => /llama-4-scout/.test(i)) || allModels.find(i => /llama-4-maverick/.test(i)) ||
-         allModels.find(i => /vision|vl/i.test(i)) || '';
+const VISION = [/qwen3\.[6-9]|qwen-?[4-9]/i, /llama-4-maverick/i, /llama-4-scout/i, /vision|-vl|vl-|llava|muse|gemma-?[3-9]/i];
+function pickVision() { for (const r of VISION) { const m = allModels.find(i => r.test(i)); if (m) return m; } return ''; }
+async function visionModel(force) {
+  if (force || !allModels.length) await fetchAllModels();
+  let m = pickVision();
+  if (!m && !force) { await fetchAllModels(); m = pickVision(); }
+  return m;
 }
 function whisperModel() {
   return allModels.find(i => /whisper-large-v3-turbo/.test(i)) || allModels.find(i => /whisper/.test(i)) || 'whisper-large-v3-turbo';
@@ -790,12 +793,19 @@ async function askGroq(msgs, img, onDelta, retried) {
   if (!S.key) throw new Error('Add your Groq API key in Settings (free at console.groq.com/keys).');
   let model;
   if (img) {
-    model = await visionModel();
-    if (!model) throw new Error('No image model available on your Groq account right now.');
+    model = await visionModel(retried);
+    if (!model) {
+      if (voiceOn) return askGroq(msgs, null, onDelta, retried);
+      throw new Error('No image model available on your Groq account right now.');
+    }
   } else model = await ensureModel(false);
   try {
     return await streamGroq(buildMessages(msgs, img), model, onDelta);
   } catch (e) {
+    if (img && !retried && (e.status === 404 || e.status === 400) && /model|image|vision|content/i.test(e.message)) {
+      return askGroq(msgs, img, onDelta, true);
+    }
+    if (img && retried && voiceOn) return askGroq(msgs, null, onDelta, true);
     if (!img && !retried && !S.custom.trim() && (e.status === 404 || e.status === 400) && /model/i.test(e.message)) {
       S.model = ''; await ensureModel(true); return askGroq(msgs, img, onDelta, true);
     }
@@ -1544,7 +1554,7 @@ async function toggleCam() {
   camOn = true;
   $('vCam').classList.remove('hide'); $('voice').classList.add('cam');
   $('vFlip').classList.remove('hide'); $('vCamBtn').classList.add('on');
-  visionModel().then(m => { if (!m) toast('No image model on your Groq account right now.'); }).catch(() => {});
+  visionModel().then(m => { if (!m) toast('Camera: no image model on Groq right now. I will answer by voice only.'); }).catch(() => {});
 }
 $('vCamBtn').onclick = toggleCam;
 $('vFlip').onclick = async () => {
