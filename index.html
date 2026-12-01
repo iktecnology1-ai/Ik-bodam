@@ -301,7 +301,7 @@ input.mini{flex:1}
   <div class="preview" id="preview"><img id="pvImg" alt=""><button id="pvX" title="Remove">x</button></div>
   <div class="bar">
     <button class="icon" id="attach" aria-label="Add image"><svg><use href="#i-img"/></svg></button>
-    <input type="file" id="file" accept="image/*" hidden>
+    <input type="file" id="file" accept="image/*,.pdf,.txt,.md,.csv,.json,.xml,.html,.css,.js,.py,.cpp,.c,.java,.docx" hidden>
     <input id="cInput" placeholder="Message..." enterkeyhint="send">
     <button class="icon" id="cMic" aria-label="Voice"><svg><use href="#i-mic"/></svg></button>
     <button class="send" id="cSend" aria-label="Send"><svg><use href="#i-send"/></svg></button>
@@ -652,7 +652,10 @@ if (!LANGS[S.lang]) S.lang = DEF.lang;
 let history = store.get('bodam_history', []);
 let memory = store.get('bodam_memory', []);
 let allModels = store.get('bodam_all_models', []);
-let conv = null, busy = false, pendingImg = null;
+let conv = null, busy = false, pendingImg = null, pendingFileContext = '';
+const MAX_FILE_BYTES = 8 * 1024 * 1024;
+function loadScript(src) { return new Promise((resolve,reject)=>{ const el=document.createElement('script'); el.src=src; el.onload=resolve; el.onerror=()=>reject(new Error('Could not load file reader library.')); document.head.appendChild(el); }); }
+async function extractFile(file) { if(file.size>MAX_FILE_BYTES) throw new Error('File is larger than 8 MB.'); const name=file.name.toLowerCase(); if(name.endsWith('.pdf')) { if(!window.pdfjsLib) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'); pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise; let out=[]; for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();out.push(tc.items.map(x=>x.str).join(' '));} return out.join('\n'); } if(name.endsWith('.docx')) { if(!window.mammoth) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js'); const r=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()}); return r.value; } return await file.text(); }
 
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2400); }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -698,7 +701,7 @@ function localAnswer(text) {
 const SKIP = /whisper|tts|guard|playai|orpheus|safeguard|distil|embed|compound/i;
 const PREFER = [/gpt-oss-120b/, /llama-4-maverick/, /llama-3\.3-70b/, /kimi/, /qwen/, /llama-4-scout/, /gpt-oss-20b/, /llama/];
 async function fetchAllModels() {
-  const r = await fetch(API + '/models', { headers: { 'Authorization': 'Bearer ' + S.key } });
+  const r = await fetch(API + '/models', { headers: { 'Authorization': 'Bearer ' + S.key }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(r.status === 401 ? 'Invalid API key. Check it in Settings.' : 'Could not load models (' + r.status + ').');
   const j = await r.json();
   allModels = (j.data || []).filter(m => m.active !== false).map(m => m.id).sort();
@@ -730,7 +733,7 @@ function whisperModel() {
 // ---------- Groq chat (streaming) ----------
 function systemPrompt() {
   let p = `Your name is ${S.name}. You are the AI assistant of IK Technology, created by Imran. ` +
-    `If asked who made you, say that. ${PERS[S.pers]} ${LANGS[S.lang][0]} ${STYLE[S.style]} ` +
+    `If asked who made you, say: 'I was developed by IK Technology. My founder is Imran.' ${PERS[S.pers]} ${LANGS[S.lang][0]} ${STYLE[S.style]} ` +
     `Do not use emojis. Put code inside markdown code blocks.`;
   if (S.user) p += ` The user's name is ${S.user}.`;
   if (S.memOn) {
@@ -759,7 +762,8 @@ async function streamGroq(messages, model, onDelta, extra = {}) {
   try {
     r = await fetch(API + '/chat/completions', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + S.key },
-      body: JSON.stringify({ model, messages, temperature: 0.7, stream: true, ...extra })
+      body: JSON.stringify({ model, messages, temperature: 0.5, stream: true, ...extra }),
+      signal: AbortSignal.timeout(45000)
     });
   } catch { throw new Error('Network error. Check your internet and try again.'); }
   if (!r.ok) {
@@ -851,9 +855,9 @@ function addBubble(text, who, extra = '', img = '') {
 }
 function addTools(d, text) {
   const t = document.createElement('div'); t.className = 'tools';
-  t.innerHTML = '<button title="Copy"><svg><use href="#i-copy"/></svg></button><button title="Speak"><svg><use href="#i-vol"/></svg></button>';
+  t.innerHTML = '<button title="Copy"><svg><use href="#i-copy"/></svg></button><button title="Speak"><svg><use href="#i-vol"/></svg></button>' + ( /```[\w+-]*\n[\s\S]+?```/.test(text) ? '<button title="Download code">Download file</button>' : '');
   t.children[0].onclick = () => { navigator.clipboard?.writeText(text); toast('Copied'); };
-  t.children[1].onclick = () => speak(text, true);
+  t.children[1].onclick = () => speak(text, true); if(t.children[2]) t.children[2].onclick=()=>{const m=text.match(/```([\w+-]*)\n([\s\S]+?)```/);if(!m)return;const ext=({html:'html',css:'css',js:'js',javascript:'js',py:'py',python:'py',cpp:'cpp',c:'c',java:'java',json:'json',csv:'csv',xml:'xml',md:'md',txt:'txt'})[m[1].toLowerCase()]||'txt';const blob=new Blob([m[2]],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bodam-generated.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
   d.appendChild(t);
 }
 function nearBottom() { const m = $('msgs'); return m.scrollHeight - m.scrollTop - m.clientHeight < 120; }
@@ -874,12 +878,12 @@ function saveConv() {
 
 async function handle(text, spoken = false, onPart) {
   text = (text || '').replace(/\s+/g, ' ').trim();
-  const img = pendingImg;
-  if (!text && !img) return;
+  const img = pendingImg; const fileContext = pendingFileContext;
+  if (!text && !img && !fileContext) return;
   if (busy) return toast('Please wait, still replying...');
   if (!img && /^(clear|new chat|clear chat)$/i.test(text)) return newChat();
-  if (img && !text) text = 'What is in this image?';
-  clearImage();
+  if (img && !text) text = 'What is in this image?'; if(fileContext) text = (text || 'Please analyze this file.') + fileContext;
+  clearImage(); pendingFileContext = ''; $('cInput').placeholder = 'Message...';
   go('chat');
   const um = { role: 'user', text }; if (img) um.img = img.thumb;
   conv.messages.push(um); addBubble(text, 'user', '', img?.thumb); saveConv();
@@ -936,10 +940,10 @@ $('file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = '';
   if (!f) return;
   try {
-    pendingImg = { full: await loadImage(f, 1024), thumb: await loadImage(f, 320) };
-    $('pvImg').src = pendingImg.thumb; $('preview').classList.add('on');
-    go('chat'); $('cInput').placeholder = 'Ask about this image...'; $('cInput').focus();
-  } catch (err) { toast(err.message); }
+    if (f.type.startsWith('image/')) { pendingImg = { full: await loadImage(f, 1024), thumb: await loadImage(f, 320) }; $('pvImg').src = pendingImg.thumb; $('preview').classList.add('on'); $('cInput').placeholder = 'Ask about this image...'; }
+    else { const text = await extractFile(f); if(!text.trim()) throw new Error('No readable text found in this file.'); pendingFileContext = `\n\n[Uploaded file: ${f.name}]\n${text.slice(0,50000)}\n[End uploaded file]`; toast('File attached: '+f.name); $('cInput').placeholder = 'Ask about this file...'; }
+    go('chat'); $('cInput').focus();
+  } catch (err) { toast(err.message || 'Could not read file.'); }
 };
 function clearImage() { pendingImg = null; $('preview').classList.remove('on'); $('cInput').placeholder = 'Message...'; }
 $('pvX').onclick = clearImage;
@@ -971,7 +975,7 @@ function makeUtter(text) {
 }
 
 // ---------- voice input: smooth recorder + Groq Whisper (no beep) ----------
-let listening = false, micStream = null, recorder = null, chunks = [], audioCtx = null, rafId = 0, heard = false, discard = false;
+let listening = false, micStream = null, recorder = null, chunks = [], audioCtx = null, rafId = 0, heard = false, discard = false, recordingPending = false;
 const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 
 function listen() {
@@ -981,10 +985,13 @@ function listen() {
   browserListen();
 }
 async function startRecording() {
+  if (recordingPending || listening) return;
+  recordingPending = true;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   try {
     micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-  } catch { return toast('Allow microphone access in browser settings.'); }
+  } catch { recordingPending = false; return toast('Allow microphone access in browser settings.'); }
+  recordingPending = false;
   const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported(m)) || '';
   recorder = new MediaRecorder(micStream, mime ? { mimeType: mime } : {});
   chunks = []; heard = false; discard = false;
@@ -1012,8 +1019,8 @@ function watchLevel() {
     smooth = smooth * 0.7 + Math.min(1, rms * 8) * 0.3; micLevel = smooth;
     $('ring').style.transform = `scale(${1 + smooth * 0.12})`;
     bars.forEach((b, i) => b.style.height = (4 + smooth * 18 * (0.55 + 0.45 * Math.abs(Math.sin(now / 120 + i)))) + 'px');
-    if (heard && now - lastLoud > 1400) return stopRecording(false);
-    if (!heard && now - t0 > 8000) return stopRecording(true);
+    if (heard && now - lastLoud > 1800) return stopRecording(false);
+    if (!heard && now - t0 > 12000) return stopRecording(true);
     if (now - t0 > 60000) return stopRecording(false);
     rafId = requestAnimationFrame(loop);
   };
@@ -1030,6 +1037,7 @@ function stopRecording(cancel) {
 }
 async function onRecordStop() {
   micStream?.getTracks().forEach(t => t.stop()); micStream = null;
+  if (audioCtx && audioCtx.state !== 'closed') { try { await audioCtx.close(); } catch {} } audioCtx = null;
   if (discard || !chunks.length) { if (dictateTarget) return finishDictation(''); if (voiceOn) return voiceNoSpeech(); $('hint').textContent = 'Did not catch that. Tap to try again'; return; }
   const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
   if (voiceOn) setV('thinking');
@@ -1055,7 +1063,7 @@ async function transcribe(blob, retried) {
   if (!LANGS[S.lang][2]) fd.append('prompt', 'Hindi aur English mix baat. Haan bhai, kya haal hai? Mujhe ek app banana hai. Hello, how are you?');
   if (LANGS[S.lang][2]) fd.append('language', LANGS[S.lang][2]);
   let r;
-  try { r = await fetch(API + '/audio/transcriptions', { method: 'POST', headers: { 'Authorization': 'Bearer ' + S.key }, body: fd }); }
+  try { r = await fetch(API + '/audio/transcriptions', { method: 'POST', headers: { 'Authorization': 'Bearer ' + S.key }, body: fd, signal: AbortSignal.timeout(30000) }); }
   catch { throw new Error('Network error while sending voice.'); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) {
@@ -1513,7 +1521,7 @@ function speakAsync(text) {
     const u = makeUtter(text);
     let done = false;
     const fin = () => { if (done) return; done = true; clearTimeout(tm); vSpeakFin = null; res(); };
-    const tm = setTimeout(fin, 4000 + u.text.length * 95);
+    const tm = setTimeout(fin, Math.max(12000, 8000 + u.text.length * 110));
     u.onend = fin; u.onerror = fin; vSpeakFin = fin;
     speechSynthesis.speak(u);
   });
