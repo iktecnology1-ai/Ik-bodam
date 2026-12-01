@@ -176,12 +176,8 @@ nav button.on::after{content:"";position:absolute;top:-6px;width:28px;height:3px
     <div class="sec">GROQ AI</div>
     <div class="box">
       <label>Groq API key<input id="sKey" type="password" placeholder="gsk_..." autocomplete="off"></label>
-      <label>Model<select id="sModel">
-        <option value="llama-3.3-70b-versatile">Llama 3.3 70B (best)</option>
-        <option value="llama-3.1-8b-instant">Llama 3.1 8B (fastest)</option>
-        <option value="openai/gpt-oss-120b">GPT-OSS 120B</option>
-        <option value="openai/gpt-oss-20b">GPT-OSS 20B</option>
-      </select></label>
+      <label>Model<select id="sModel"><option value="">Auto (best available)</option></select></label>
+      <button class="btn" id="loadModels" style="margin:0;background:var(--card2);color:var(--text)">Refresh model list</button>
       <label>Custom model (optional)<input id="sCustom" placeholder="Any other Groq model id"></label>
     </div>
     <div class="sec">VOICE</div>
@@ -229,7 +225,7 @@ const LANGS = {
   'Hindi':   ['Always reply in Hindi.', 'hi-IN']
 };
 const STYLE = { Short: 'Keep replies to 1-3 sentences.', Balanced: 'Keep replies short and clear.', Detailed: 'Give detailed replies.' };
-const DEF = { name: 'Bodam', pers: 'Friendly', lang: 'Auto', style: 'Balanced', key: '', model: 'llama-3.3-70b-versatile',
+const DEF = { name: 'Bodam', pers: 'Friendly', lang: 'Auto', style: 'Balanced', key: '', model: '',
               custom: '', voice: true, voiceName: '', speed: 1, auto: false };
 
 let S = { ...DEF, ...store.get('bodam_settings', {}) };
@@ -282,10 +278,34 @@ function systemPrompt() {
     `If asked who made you, say that. ${PERS[S.pers]} ${LANGS[S.lang][0]} ${STYLE[S.style]} ` +
     `Do not use emojis. Put code inside markdown code blocks.`;
 }
-async function askGroq(msgs) {
+// ---------- Groq model discovery ----------
+const SKIP = /whisper|tts|guard|playai|orpheus|prompt-guard|safeguard|distil|embed|vision-preview/i;
+const PREFER = [/gpt-oss-120b/, /llama-4-maverick/, /llama-3\.3-70b/, /kimi/, /qwen/, /llama-4-scout/, /gpt-oss-20b/, /llama/];
+async function fetchModels() {
+  const r = await fetch('https://api.groq.com/openai/v1/models', { headers: { 'Authorization': 'Bearer ' + S.key } });
+  if (!r.ok) throw new Error(r.status === 401 ? 'Invalid API key. Check it in Settings.' : 'Could not load models (' + r.status + ').');
+  const j = await r.json();
+  return (j.data || []).filter(m => m.active !== false && !SKIP.test(m.id)).map(m => m.id).sort();
+}
+function pickBest(ids) {
+  for (const p of PREFER) { const m = ids.find(id => p.test(id)); if (m) return m; }
+  return ids[0] || '';
+}
+async function ensureModel(force) {
+  if (S.custom.trim()) return S.custom.trim();
+  if (S.model && !force) return S.model;
+  const ids = await fetchModels();
+  store.set('bodam_models', ids);
+  const best = pickBest(ids);
+  if (!best) throw new Error('No chat model available on your Groq account.');
+  S.model = best; store.set('bodam_settings', S);
+  return best;
+}
+async function askGroq(msgs, retried) {
   if (!S.key) throw new Error('Add your Groq API key in Settings (free at console.groq.com/keys).');
+  const model = await ensureModel(false);
   const body = {
-    model: S.custom.trim() || S.model, temperature: 0.7,
+    model, temperature: 0.7,
     messages: [{ role: 'system', content: systemPrompt() },
       ...msgs.slice(-20).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }))]
   };
@@ -300,6 +320,9 @@ async function askGroq(msgs) {
   if (!r.ok) {
     if (r.status === 401) throw new Error('Invalid API key. Check it in Settings.');
     if (r.status === 429) throw new Error('Rate limit reached. Try again in a moment.');
+    if ((r.status === 404 || r.status === 400) && /model/i.test(j.error?.message || '') && !retried && !S.custom.trim()) {
+      S.model = ''; await ensureModel(true); return askGroq(msgs, true);
+    }
     throw new Error(`Groq error ${r.status}: ${j.error?.message || r.statusText}`);
   }
   return (j.choices?.[0]?.message?.content || '...').trim();
@@ -452,10 +475,21 @@ $('sPers').innerHTML = Object.keys(PERS).map(k => `<option>${k}</option>`).join(
 $('sLang').innerHTML = Object.keys(LANGS).map(k => `<option>${k}</option>`).join('');
 function loadSettingsForm() {
   $('sName').value = S.name; $('sPers').value = S.pers; $('sLang').value = S.lang; $('sStyle').value = S.style;
-  $('sKey').value = S.key; $('sModel').value = S.model; $('sCustom').value = S.custom;
+  $('sKey').value = S.key; fillModels(store.get('bodam_models', [])); $('sCustom').value = S.custom;
   $('sVoice').checked = S.voice; $('sSpeed').value = S.speed; $('spdV').textContent = S.speed + 'x';
   $('sAuto').checked = S.auto; loadVoices();
 }
+function fillModels(ids) {
+  if (S.model && !ids.includes(S.model)) ids = [S.model, ...ids];
+  $('sModel').innerHTML = '<option value="">Auto (best available)</option>' + ids.map(i => `<option value="${esc(i)}">${esc(i)}</option>`).join('');
+  $('sModel').value = S.model;
+}
+$('loadModels').onclick = async () => {
+  const k = $('sKey').value.trim(); if (!k) return toast('Enter your API key first');
+  S.key = k;
+  try { const ids = await fetchModels(); store.set('bodam_models', ids); fillModels(ids); toast(ids.length + ' models loaded'); }
+  catch (e) { toast(e.message); }
+};
 $('sSpeed').oninput = e => $('spdV').textContent = e.target.value + 'x';
 $('save').onclick = () => {
   S = { ...S, name: $('sName').value.trim() || 'Bodam', pers: $('sPers').value, lang: $('sLang').value, style: $('sStyle').value,
