@@ -106,6 +106,67 @@ nav button.on{color:var(--acc)}
 nav button.on::after{content:"";position:absolute;top:-6px;width:28px;height:3px;border-radius:2px;background:var(--acc)}
 #toast{position:fixed;white-space:normal;left:50%;bottom:90px;transform:translateX(-50%);background:#000d;border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
 #toast.on{opacity:1}
+.vcam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.vcam.mirror{transform:scaleX(-1)}
+.voice>*:not(.vcam){position:relative;z-index:1}
+.voice.cam{background:#000}
+.voice.cam .vstage{z-index:2!important;order:10;margin-top:6px}
+.voice.cam .vstage canvas{width:96px!important;height:96px!important}
+.voice.cam .vstate{margin-top:auto!important}
+.voice.cam .vbtns{order:11}
+.voice.cam .vsub{display:none}
+.voice.cam .vstate{font-size:20px;margin-top:6px;text-shadow:0 1px 8px #000}
+.voice.cam .vline{background:#000a;border-radius:12px;padding:8px 12px;margin-top:8px;max-height:12vh}
+.voice.cam .vline:empty{display:none}
+.voice.cam .vbtns{margin-top:14px}
+.voice.cam .vname{text-shadow:0 1px 8px #000}
+.voice.cam .vround:not(.end){background:#000b;border-color:#ffffff33}
+.vround.on{background:#1d4ed8!important;border-color:#3b82f6!important}
+.vbtns{gap:18px!important}
+.vround{width:58px;height:58px}
+.vround.end{width:70px;height:70px}
+.shero{position:relative;padding:22px 0 8px;min-height:170px}
+.shero canvas{position:absolute;right:-18px;top:6px;opacity:.95}
+.shero-t{position:relative}
+.shero .logoimg{height:34px}
+.appcard,.guidecard,.linkcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(160deg,var(--card),#0a1220);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;color:var(--text);text-decoration:none}
+.appcard .x,.guidecard .x,.srow .x{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.appcard b{font-size:22px}
+.appcard small,.guidecard small,.srow small{color:var(--muted);font-size:13px}
+.linkcard{border-color:var(--acc);color:var(--acc);font-size:18px;font-weight:600}
+.linkcard span{flex:1}
+.linkcard svg{width:26px;height:26px}
+.guidecard{background:linear-gradient(160deg,#2a1014,#120a0f);border-color:#5b1d24}
+.guidecard b{font-size:17px}
+.play{width:56px;height:56px;border-radius:50%;background:#ef4444;display:grid;place-items:center;flex:none;color:#fff}
+.play svg{width:28px;height:28px}
+.chev{width:22px;height:22px;color:var(--muted);flex:none}
+.avatar{width:66px;height:66px;border-radius:50%;flex:none;border:2px solid var(--acc);background:radial-gradient(circle,#13213b,#070b14);overflow:hidden;display:grid;place-items:center}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar img.logo-av{width:80%;height:auto;object-fit:contain}
+.avatar.big{width:130px;height:130px;margin:0 auto}
+.pname{font-family:Georgia,"Times New Roman",serif;font-size:36px;margin-top:14px}
+.slist{background:linear-gradient(160deg,var(--card),#0a1220);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;color:var(--text);text-decoration:none;border-bottom:1px solid #ffffff0d}
+.srow:last-child{border-bottom:0}
+.srow b{font-size:16px;font-weight:600}
+.sic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(160deg,var(--acc),var(--user));color:#fff}
+.sic svg{width:24px;height:24px}
+.sic.red{background:linear-gradient(160deg,#ef4444,#7f1d1d)}
+.badge{font-style:normal;font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px;flex:none}
+.badge:empty{display:none}
+.badge.ok{background:#0f3d3a;color:#5eead4}
+.badge.warn{background:#3d2a10;color:#fbbf24}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.theme i{width:20px;height:20px;border-radius:50%}
+.theme.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.steps{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.step .num{width:32px;height:32px;border-radius:50%;background:var(--acc);color:#04202a;display:grid;place-items:center;font-weight:800;flex:none}
+.step b{font-size:16px}
+.step p{color:var(--muted);font-size:14px;line-height:1.5;margin:4px 0 10px}
+.step .pill{display:inline-block;color:var(--text);text-decoration:none}
 .menubtn{position:absolute;left:14px;top:14px;width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
 .menubtn svg{width:24px;height:24px}
 .phead{display:flex;align-items:center;gap:14px}
@@ -260,6 +321,7 @@ input.mini{flex:1}
     <div class="qsec"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg><b>OPEN DIRECTLY</b><span>Jump straight in</span></div>
     <div class="qgrid">
       <button class="qcard" data-act="talk"><i class="qic"><svg><use href="#i-mic"/></svg></i><b>Talk to <span class="aname">Bodam</span></b><small>Start a voice conversation</small></button>
+      <button class="qcard" data-act="camera"><i class="qic"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg></i><b>Live camera</b><small>Show Bodam anything and talk</small></button>
       <button class="qcard" data-act="photo"><i class="qic"><svg><use href="#i-img"/></svg></i><b>Ask about a photo</b><small>Bodam explains any image</small></button>
       <button class="qcard" data-act="learn"><i class="qic"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg></i><b>Learn coding</b><small>Zero to pro lessons</small></button>
       <button class="qcard" data-act="projects"><i class="qic"><svg viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8z"/></svg></i><b>My projects</b><small>Apps you have built</small></button>
@@ -349,40 +411,185 @@ input.mini{flex:1}
 
 <!-- SETTINGS -->
 <section id="settings" class="screen">
+  <div class="page" style="padding-top:0">
+    <div class="shero">
+      <canvas id="setOrb"></canvas>
+      <div class="shero-t">
+        <div class="brand" style="justify-content:flex-start"><img class="logoimg" src="data:image/png;base64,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" alt=""><div class="logo" style="font-size:22px">BOD<span>AM</span></div></div>
+        <h1 style="font-size:34px;margin-top:6px">Settings</h1>
+        <p class="note" style="margin:2px 0 0;font-size:14px">Customize your AI experience</p>
+      </div>
+    </div>
+
+    <button class="appcard" data-open="sp-profile">
+      <span class="avatar" id="avSmall"></span>
+      <span class="x"><b id="pcName">Bodam</b><small>Your Personal AI Assistant</small><small>v1.0 &middot; IK Technology</small><small style="color:var(--text)">Made in India</small></span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg>
+    </button>
+
+    <a class="linkcard" href="https://github.com/iktecnology1-ai/Ik-bodam" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><use href="#i-send"/></svg><span>Project on GitHub</span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg>
+    </a>
+    <button class="guidecard" data-open="sp-guide">
+      <i class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>
+      <span class="x"><b>Setup guide</b><small>API key, microphone and voice setup, step by step</small></span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg>
+    </button>
+
+    <div class="qsec"><svg viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"/></svg><b>AI SETTINGS</b><span>Configure your AI assistant</span></div>
+    <div class="slist">
+      <button class="srow" data-open="sp-conn"><i class="sic"><svg viewBox="0 0 24 24"><path d="M12.65 10A6 6 0 1 0 12.65 14H17v4h4v-4h2v-4zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg></i><span class="x"><b>Connections</b><small>Groq API key and model</small></span><em class="badge" id="bConn">Ready</em><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+      <button class="srow" data-open="sp-voice"><i class="sic"><svg viewBox="0 0 24 24"><path d="M9 13c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm6.08-7.95c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"/></svg></i><span class="x"><b>Voice &amp; language</b><small id="sumVoice"></small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+      <button class="srow" data-open="sp-chats"><i class="sic"><svg viewBox="0 0 24 24"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg></i><span class="x"><b>Chats &amp; memory</b><small id="sumChats"></small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+    </div>
+
+    <div class="qsec"><svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58-1.92-3.32-2.39.96a7 7 0 0 0-1.62-.94L14.88 3.5h-3.84l-.36 2.68a7 7 0 0 0-1.62.94l-2.39-.96-1.92 3.32 2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58 1.92 3.32 2.39-.96c.5.38 1.04.7 1.62.94l.36 2.68h3.84l.36-2.68a7 7 0 0 0 1.62-.94l2.39.96 1.92-3.32zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg><b>APP SETTINGS</b><span>Appearance and behavior</span></div>
+    <div class="slist">
+      <button class="srow" data-open="sp-look"><i class="sic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></i><span class="x"><b>Look &amp; feel</b><small id="sumLook"></small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+      <button class="srow" data-open="sp-perm"><i class="sic"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11z"/></svg></i><span class="x"><b>Permissions</b><small>Microphone and app install</small></span><em class="badge" id="bMic"></em><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+    </div>
+
+    <div class="qsec"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg><b>ABOUT</b><span>App information and support</span></div>
+    <div class="slist">
+      <button class="srow" data-open="sp-privacy"><i class="sic"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm1 16h-2v-6h2zm0-8h-2V7h2z"/></svg></i><span class="x"><b>Privacy &amp; data</b><small>Your data stays on this phone</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+    </div>
+    <p class="note" style="text-align:center;margin-top:18px">&copy; <span id="yr"></span> IK Technology. IK Bodam. All rights reserved.</p>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="sp-profile" class="screen">
   <div class="page">
-    <h1>Settings</h1>
-    <div class="sec">ASSISTANT</div>
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Profile</h1></div>
+    <div style="text-align:center;margin-top:20px">
+      <button class="avatar big" id="avBig" aria-label="Change photo"></button>
+      <div class="pname" id="pName">You</div>
+      <div class="row2" style="justify-content:center;margin-top:6px"><button class="pill" id="avPick">Change photo</button><button class="pill" id="avReset">Remove photo</button></div>
+      <input type="file" id="avFile" accept="image/*" hidden>
+    </div>
+    <div class="qsec"><b>YOU</b></div>
+    <div class="box"><label>Your name<input id="sUser" placeholder="What should I call you?"></label></div>
+    <div class="slist" style="margin-top:10px"><button class="srow" data-open="sp-privacy"><i class="sic"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm1 16h-2v-6h2zm0-8h-2V7h2z"/></svg></i><span class="x"><b>Privacy controls</b></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button></div>
+    <div class="qsec"><b>YOUR ASSISTANT</b></div>
     <div class="box">
-      <label>Assistant name<input id="sName"></label>
+      <label>Name<input id="sName"></label>
       <label>Personality<select id="sPers"></select></label>
       <label>Reply language<select id="sLang"></select></label>
       <label>Reply length<select id="sStyle"><option>Short</option><option>Balanced</option><option>Detailed</option></select></label>
     </div>
-    <div class="sec">GROQ AI</div>
+  </div>
+</section>
+
+<!-- CONNECTIONS -->
+<section id="sp-conn" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Connections</h1></div>
+    <p class="note" style="margin:10px 4px 14px;font-size:14px">Bodam uses Groq for chat, voice and images. Get a free key at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.</p>
     <div class="box">
       <label>Groq API key<input id="sKey" type="password" placeholder="gsk_..." autocomplete="off"></label>
-      <label>Model<select id="sModel"><option value="">Auto (best available)</option></select></label>
-      <button class="btn" id="loadModels" style="margin:0;background:var(--card2);color:var(--text)">Refresh model list</button>
+      <button class="btn" id="testKey" style="margin:0">TEST CONNECTION</button>
+      <label>Chat model<select id="sModel"><option value="">Auto (best available)</option></select></label>
+      <button class="pill" id="loadModels" style="align-self:flex-start">Refresh model list</button>
       <label>Custom model (optional)<input id="sCustom" placeholder="Any other Groq model id"></label>
     </div>
-    <div class="sec">MEMORY</div>
+    <p class="note">Your key is stored only in this browser. It is never uploaded to GitHub.</p>
+  </div>
+</section>
+
+<!-- VOICE -->
+<section id="sp-voice" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Voice &amp; language</h1></div>
+    <div class="qsec"><b>HOW IT LISTENS</b></div>
     <div class="box">
-      <label>Your name<input id="sUser" placeholder="What should I call you?"></label>
+      <label>Voice input<select id="sEngine"><option value="groq">Groq Whisper (smooth, no beep)</option><option value="browser">Browser speech</option></select></label>
+      <label class="sw">Listen when the app opens<input type="checkbox" id="sAuto"></label>
+    </div>
+    <div class="qsec"><b>HOW IT SOUNDS</b></div>
+    <div class="box">
+      <label class="sw">Speak replies<input type="checkbox" id="sVoice"></label>
+      <label>Voice<select id="sVoiceName"></select></label>
+      <label>Speech speed: <span id="spdV"></span><input type="range" id="sSpeed" min="0.5" max="1.6" step="0.05"></label>
+      <button class="pill" id="testVoice" style="align-self:flex-start">Test voice</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHATS & MEMORY -->
+<section id="sp-chats" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Chats &amp; memory</h1></div>
+    <div class="qsec"><b>MEMORY</b></div>
+    <div class="box">
       <label class="sw">Remember things I tell you<input type="checkbox" id="sMem"></label>
       <div id="memList" style="display:flex;flex-direction:column;gap:6px"></div>
       <button class="btn red" id="clearMem" style="align-self:flex-start">Clear memory</button>
     </div>
-    <div class="sec">VOICE</div>
-    <div class="box">
-      <label>Voice input<select id="sEngine"><option value="groq">Groq Whisper (smooth, no beep)</option><option value="browser">Browser speech</option></select></label>
-      <label class="sw">Speak replies<input type="checkbox" id="sVoice"></label>
-      <label>Voice<select id="sVoiceName"></select></label>
-      <label>Speech speed: <span id="spdV"></span><input type="range" id="sSpeed" min="0.5" max="1.6" step="0.05"></label>
-      <label class="sw">Listen on open<input type="checkbox" id="sAuto"></label>
+    <div class="qsec"><b>CHATS</b></div>
+    <div class="slist">
+      <button class="srow" id="openHist"><span class="x"><b>Open chat history</b><small id="sumChats2"></small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+      <button class="srow" id="exportChats"><span class="x"><b>Export chats</b><small>Download all chats as a text file</small></span></button>
+      <button class="srow" id="clearChats"><span class="x"><b style="color:#f87171">Delete all chats</b></span></button>
     </div>
-    <button class="btn" id="save">SAVE</button>
-    <p class="note">Your API key is stored only in this browser. It is never uploaded to GitHub.<br>Get a free key at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></p>
-    <p class="note">&copy; <span id="yr"></span> IK Technology. IK Bodam. All rights reserved.</p>
+  </div>
+</section>
+
+<!-- LOOK & FEEL -->
+<section id="sp-look" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Look &amp; feel</h1></div>
+    <div class="qsec"><b>ACCENT COLOR</b></div>
+    <div class="themes" id="themes"></div>
+    <div class="qsec"><b>ORB</b></div>
+    <div class="box">
+      <label>Orb style<select id="sOrb"><option value="rings">Classic rings</option><option value="calm">Calm (fewer rings)</option><option value="energy">Energy (more rings)</option></select></label>
+      <div style="display:grid;place-items:center"><canvas id="lookOrb"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- PERMISSIONS -->
+<section id="sp-perm" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Permissions</h1></div>
+    <p class="note" style="margin:10px 4px 14px;font-size:14px">What Bodam can use on this phone.</p>
+    <div class="slist">
+      <button class="srow" id="permMic"><i class="sic"><svg><use href="#i-mic"/></svg></i><span class="x"><b>Microphone</b><small id="micState">Checking...</small></span><em class="badge" id="micBadge"></em></button>
+      <button class="srow" id="permInstall"><i class="sic"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z"/></svg></i><span class="x"><b>Install as app</b><small id="installState">Add Bodam to your home screen</small></span></button>
+    </div>
+    <p class="note">If the microphone is blocked: tap the lock icon next to the address in Chrome, open Permissions and allow Microphone.</p>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section id="sp-privacy" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Privacy &amp; data</h1></div>
+    <p class="note" style="margin:10px 4px 14px;font-size:14px;line-height:1.6">Your key, chats, memory, projects and settings stay in this browser on your phone. Bodam has no server and no account. Messages, voice clips and images you send go to Groq only to get a reply.</p>
+    <div class="slist">
+      <button class="srow" id="whatStored"><i class="sic"><svg viewBox="0 0 24 24"><path d="M2 20h20v-4H2zm2-3h2v2H4zM2 4v4h20V4zm4 3H4V5h2zm-4 7h20v-4H2zm2-3h2v2H4z"/></svg></i><span class="x"><b>What Bodam stores</b><small>Where your data lives</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+      <div class="info hide" id="storedInfo" style="margin:0 12px 12px"></div>
+      <a class="srow" href="https://groq.com/privacy-policy/" target="_blank" rel="noopener"><i class="sic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg></i><span class="x"><b>Groq privacy policy</b><small>How Groq handles requests</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"/></svg></a>
+      <button class="srow" data-open="sp-perm"><i class="sic"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0z"/></svg></i><span class="x"><b>Permissions</b><small>What Bodam can use on this phone</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+    </div>
+    <div class="qsec"><b>RESET</b></div>
+    <div class="slist">
+      <button class="srow" id="clearAllData"><i class="sic red"><svg><use href="#i-del"/></svg></i><span class="x"><b>Clear all app data</b><small>Erases everything Bodam stored here and restarts it</small></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- SETUP GUIDE -->
+<section id="sp-guide" class="screen">
+  <div class="page">
+    <div class="phead"><button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h1>Setup guide</h1></div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><b>Get a free Groq key</b><p>Open console.groq.com/keys, sign in with Google, tap Create API Key and copy it.</p><a class="pill" href="https://console.groq.com/keys" target="_blank" rel="noopener">Open Groq</a></div></div>
+      <div class="step"><span class="num">2</span><div><b>Paste it in Connections</b><p>Settings, Connections, paste the key, then tap Test connection.</p><button class="pill" data-open="sp-conn">Open Connections</button></div></div>
+      <div class="step"><span class="num">3</span><div><b>Allow the microphone</b><p>Tap below and choose Allow when Chrome asks.</p><button class="pill" data-open="sp-perm">Open Permissions</button></div></div>
+      <div class="step"><span class="num">4</span><div><b>Start talking</b><p>Tap the orb in the middle of the bottom bar. Speak in Hindi, English or both. Bodam replies by voice and keeps listening.</p></div></div>
+      <div class="step"><span class="num">5</span><div><b>Install it like an app</b><p>In Chrome, open the menu and tap Add to Home screen, or use Install as app in Permissions.</p></div></div>
+    </div>
   </div>
 </section>
 
@@ -394,13 +601,15 @@ input.mini{flex:1}
   <button data-go="settings"><svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58-1.92-3.32-2.39.96a7 7 0 0 0-1.62-.94L14.88 3.5h-3.84l-.36 2.68a7 7 0 0 0-1.62.94l-2.39-.96-1.92 3.32 2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58 1.92 3.32 2.39-.96c.5.38 1.04.7 1.62.94l.36 2.68h3.84l.36-2.68a7 7 0 0 0 1.62-.94l2.39.96 1.92-3.32zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>Settings</button>
 </nav>
 <div id="voice" class="voice hide" data-state="idle">
-  <div class="vtop"><span class="vname" id="vName">Bodam</span><button class="vround sm" id="vClose" aria-label="Minimize"><svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button></div>
+  <video id="vCam" class="vcam hide" autoplay playsinline muted></video>
+  <div class="vtop"><span class="vname" id="vName">Bodam</span><button class="vround sm hide" id="vFlip" aria-label="Flip camera" style="margin-left:auto;margin-right:10px"><svg viewBox="0 0 24 24"><path d="M12 6V3L8 7l4 4V8c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 14c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 9.74A7.93 7.93 0 0 0 4 14c0 4.42 3.58 8 8 8v3l4-4-4-4z"/></svg></button><button class="vround sm" id="vClose" aria-label="Minimize"><svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button></div>
   <div class="vstage"><canvas id="vCanvas"></canvas><button class="orbhit" id="vTap" aria-label="Tap"></button></div>
   <div class="vstate" id="vState">Listening...</div>
   <p class="vsub">Keeps listening if you minimize this screen.</p>
   <div class="vline you" id="vYou"></div>
   <div class="vline" id="vBot"></div>
   <div class="vbtns">
+    <div class="vb"><button class="vround" id="vCamBtn" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg></button><span>Camera</span></div>
     <div class="vb"><button class="vround" id="vMute" aria-label="Mute"><svg viewBox="0 0 24 24"><use href="#i-mic"/></svg></button><span id="vMuteL">Mute</span></div>
     <div class="vb"><button class="vround end" id="vEnd" aria-label="End"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></button><span>End</span></div>
     <div class="vb"><button class="vround" id="vMin" aria-label="Minimize"><svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button><span>Minimize</span></div>
@@ -919,7 +1128,7 @@ function loadSettingsForm() {
   $('sName').value = S.name; $('sPers').value = S.pers; $('sLang').value = S.lang; $('sStyle').value = S.style;
   $('sKey').value = S.key; fillModels(allModels); $('sCustom').value = S.custom;
   $('sVoice').checked = S.voice; $('sSpeed').value = S.speed; $('spdV').textContent = S.speed + 'x';
-  $('sAuto').checked = S.auto; $('sEngine').value = S.engine; $('sUser').value = S.user; $('sMem').checked = S.memOn;
+  $('sAuto').checked = S.auto; $('sEngine').value = S.engine; $('sUser').value = S.user; $('sMem').checked = S.memOn; $('sOrb').value = S.orb || 'rings';
   loadVoices(); renderMemory();
 }
 $('loadModels').onclick = async () => {
@@ -929,7 +1138,7 @@ $('loadModels').onclick = async () => {
   catch (e) { toast(e.message); }
 };
 $('sSpeed').oninput = e => $('spdV').textContent = e.target.value + 'x';
-$('save').onclick = () => {
+if ($('save')) $('save').onclick = () => {
   S = { ...S, name: $('sName').value.trim() || 'Bodam', pers: $('sPers').value, lang: $('sLang').value, style: $('sStyle').value,
         key: $('sKey').value.trim(), model: $('sModel').value, custom: $('sCustom').value, voice: $('sVoice').checked,
         voiceName: $('sVoiceName').value, speed: +$('sSpeed').value, auto: $('sAuto').checked,
@@ -1190,8 +1399,9 @@ function drawOrb(o) {
   ctx.globalCompositeOperation = 'lighter';
   ctx.lineWidth = Math.max(1, size / 170);
   ctx.shadowBlur = size / 20;
-  for (let i = 0; i < 7; i++) {
-    const ph = i * 0.9, sp = 0.55 + i * 0.09, k = 3 + (i % 3), hue = 208 + i * 5;
+  const baseHue = (THEMES[S.theme] || THEMES.Cyan).hue, rings = ORB_RINGS[S.orb] || 7;
+  for (let i = 0; i < rings; i++) {
+    const ph = i * 0.9, sp = 0.55 + i * 0.09, k = 3 + (i % 3), hue = baseHue + i * 5;
     const rot = i * 0.45 + t * 0.12 * (i % 2 ? 1 : -1);
     const cr = Math.cos(rot), sr = Math.sin(rot);
     ctx.strokeStyle = `hsla(${hue},95%,${60 + i * 2}%,0.8)`;
@@ -1228,6 +1438,8 @@ makeOrb($('homeOrb'), 210, idleLevel);
 makeOrb($('navCanvas'), 50, idleLevel);
 makeOrb($('vCanvas'), Math.min(300, window.innerWidth - 60), vLevel, vSpeed);
 makeOrb($('miniCanvas'), 34, vLevel, vSpeed);
+makeOrb($('setOrb'), 150, () => 0.05);
+makeOrb($('lookOrb'), 160, () => 0.12);
 requestAnimationFrame(orbFrame);
 
 // ---------- voice conversation mode ----------
@@ -1255,6 +1467,7 @@ function openVoice() {
   voiceListen();
 }
 function closeVoice() {
+  stopCam();
   voiceOn = false; vPaused = false;
   if (listening) stopRecording(true);
   if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -1273,6 +1486,7 @@ async function voiceGotText(text) {
   if (!text) return voiceNoSpeech();
   $('vYou').textContent = text; $('vBot').textContent = '';
   setV('thinking');
+  if (camOn) { const f = grabFrame(); if (f) pendingImg = f; }
   const ans = await handle(text, true, part => { $('vBot').textContent = stripTags(part).replace(/```[\s\S]*?(```|$)/g, '[code in chat] ').slice(-260); });
   if (!voiceOn) return;
   if (ans) {
@@ -1309,6 +1523,49 @@ $('vMute').onclick = () => {
 };
 function minimizeVoice() { vMinimized = true; $('voice').classList.add('hide'); $('vMini').classList.remove('hide'); }
 function restoreVoice() { vMinimized = false; $('vMini').classList.add('hide'); $('voice').classList.remove('hide'); }
+// ---------- live camera (Gemini Live style) ----------
+let camOn = false, camStream = null, camFacing = 'environment';
+async function startCam() {
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: camFacing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  } catch { toast('Allow camera access in browser settings.'); return false; }
+  const v = $('vCam'); v.srcObject = camStream; v.classList.toggle('mirror', camFacing === 'user');
+  try { await v.play(); } catch {}
+  return true;
+}
+function stopCam() {
+  camStream?.getTracks().forEach(t => t.stop()); camStream = null; camOn = false;
+  $('vCam').srcObject = null; $('vCam').classList.add('hide');
+  $('voice').classList.remove('cam'); $('vFlip').classList.add('hide'); $('vCamBtn').classList.remove('on');
+}
+async function toggleCam() {
+  if (camOn) return stopCam();
+  if (!(await startCam())) return;
+  camOn = true;
+  $('vCam').classList.remove('hide'); $('voice').classList.add('cam');
+  $('vFlip').classList.remove('hide'); $('vCamBtn').classList.add('on');
+  visionModel().then(m => { if (!m) toast('No image model on your Groq account right now.'); }).catch(() => {});
+}
+$('vCamBtn').onclick = toggleCam;
+$('vFlip').onclick = async () => {
+  if (!camOn) return;
+  camFacing = camFacing === 'environment' ? 'user' : 'environment';
+  camStream?.getTracks().forEach(t => t.stop());
+  if (!(await startCam())) stopCam();
+};
+function grabFrame() {
+  const v = $('vCam');
+  if (!v.videoWidth) return null;
+  const shot = max => {
+    const k = Math.min(1, max / Math.max(v.videoWidth, v.videoHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+    const x = c.getContext('2d');
+    if (camFacing === 'user') { x.translate(c.width, 0); x.scale(-1, 1); }
+    x.drawImage(v, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82);
+  };
+  return { full: shot(1024), thumb: shot(320) };
+}
 $('vEnd').onclick = closeVoice; $('vClose').onclick = minimizeVoice; $('vMin').onclick = minimizeVoice; $('vMini').onclick = restoreVoice;
 $('navOrb').onclick = openVoice;
 
@@ -1323,6 +1580,7 @@ document.querySelectorAll('[data-act]').forEach(c => c.onclick = () => {
   if (a === 'build') { openScreen('dev'); devTab('build'); if (proj) $('dNew').click(); $('dIdea').focus(); return startDictation($('dIdea')); }
   if (a === 'sketch') { openScreen('sketch'); if (!skImg) $('skFile').click(); return; }
   if (a === 'talk') return openVoice();
+  if (a === 'camera') { openVoice(); if (voiceOn && !camOn) toggleCam(); return; }
   if (a === 'photo') return $('file').click();
   if (a === 'learn') { openScreen('dev'); return devTab('learn'); }
   if (a === 'projects') { openScreen('dev'); return devTab('projects'); }
@@ -1416,6 +1674,138 @@ $('skAsk').onclick = async () => {
   go('chat'); $('cInput').placeholder = 'Ask about this sketch...'; $('cInput').focus();
 };
 $('skTools').classList.add('hide');
+
+
+// ---------- settings hub ----------
+const THEMES = {
+  Cyan:   { acc: '#22d3ee', acc2: '#38bdf8', user: '#0e7490', hue: 208 },
+  Purple: { acc: '#a78bfa', acc2: '#c084fc', user: '#6d28d9', hue: 262 },
+  Green:  { acc: '#34d399', acc2: '#4ade80', user: '#047857', hue: 150 },
+  Orange: { acc: '#fb923c', acc2: '#fbbf24', user: '#c2410c', hue: 28 },
+  Pink:   { acc: '#f472b6', acc2: '#fb7185', user: '#be185d', hue: 330 }
+};
+const ORB_RINGS = { rings: 7, calm: 4, energy: 10 };
+if (!THEMES[S.theme]) S.theme = 'Cyan';
+if (!ORB_RINGS[S.orb]) S.orb = 'rings';
+
+function applyTheme() {
+  const t = THEMES[S.theme], r = document.documentElement.style;
+  r.setProperty('--acc', t.acc); r.setProperty('--acc2', t.acc2); r.setProperty('--user', t.user);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#070b14');
+}
+function saveSettings(quiet) {
+  S = { ...S, name: $('sName').value.trim() || 'Bodam', pers: $('sPers').value, lang: $('sLang').value, style: $('sStyle').value,
+        key: $('sKey').value.trim(), model: $('sModel').value, custom: $('sCustom').value, voice: $('sVoice').checked,
+        voiceName: $('sVoiceName').value, speed: +$('sSpeed').value, auto: $('sAuto').checked,
+        engine: $('sEngine').value, user: $('sUser').value.trim(), memOn: $('sMem').checked, orb: $('sOrb').value };
+  store.set('bodam_settings', S); applyName(); refreshSummaries();
+  if (!quiet) toast('Saved');
+}
+['sName', 'sPers', 'sLang', 'sStyle', 'sKey', 'sModel', 'sCustom', 'sVoice', 'sVoiceName', 'sSpeed', 'sAuto', 'sEngine', 'sUser', 'sMem', 'sOrb']
+  .forEach(id => $(id).addEventListener('change', () => saveSettings(id === 'sSpeed' || id === 'sOrb')));
+
+function refreshSummaries() {
+  $('pcName').textContent = S.name;
+  $('bConn').textContent = S.key ? 'Ready' : 'Needed';
+  $('bConn').className = 'badge ' + (S.key ? 'ok' : 'warn');
+  $('sumVoice').textContent = `${S.engine === 'groq' ? 'Whisper' : 'Browser'} · ${S.lang} · ${S.speed}x`;
+  const n = history.filter(c => c.messages.length).length;
+  $('sumChats').textContent = `${n} saved chat${n === 1 ? '' : 's'} · ${memory.length} memor${memory.length === 1 ? 'y' : 'ies'}`;
+  $('sumChats2').textContent = `${n} saved chat${n === 1 ? '' : 's'}`;
+  $('sumLook').textContent = `Dark · ${S.theme} · ${$('sOrb').selectedOptions[0]?.text || 'Classic rings'}`;
+  $('pName').textContent = S.user || 'You';
+  renderAvatar();
+}
+function renderAvatar() {
+  const logo = document.querySelector('.logoimg')?.src || '';
+  const html = S.avatar ? `<img src="${S.avatar}" alt="">` : `<img src="${logo}" alt="" class="logo-av">`;
+  $('avSmall').innerHTML = html; $('avBig').innerHTML = html;
+}
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
+  loadSettingsForm(); openScreen(b.dataset.open);
+  if (b.dataset.open === 'sp-perm') checkMic();
+});
+const _go = go;
+go = function (name) { _go(name); if (name === 'settings') { refreshSummaries(); checkMic(); } };
+
+// connections
+$('testKey').onclick = async () => {
+  saveSettings(true);
+  if (!S.key) return toast('Paste your Groq API key first');
+  $('testKey').textContent = 'TESTING...';
+  try { const ids = await fetchAllModels(); fillModels(ids); toast('Connected. ' + chatModels(ids).length + ' models available'); }
+  catch (e) { toast(e.message); }
+  finally { $('testKey').textContent = 'TEST CONNECTION'; refreshSummaries(); }
+};
+$('testVoice').onclick = () => { saveSettings(true); speak(`Hi${S.user ? ' ' + S.user : ''}, I am ${S.name}. This is how I sound.`, true); };
+
+// chats
+$('openHist').onclick = () => go('history');
+$('exportChats').onclick = () => {
+  const txt = history.map(c => `=== ${c.title} (${new Date(c.time).toLocaleString('en-IN')}) ===\n` +
+    c.messages.map(m => (m.role === 'user' ? 'You: ' : S.name + ': ') + m.text).join('\n')).join('\n\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt || 'No chats'], { type: 'text/plain' }));
+  a.download = 'bodam-chats.txt'; a.click();
+};
+$('clearChats').onclick = () => {
+  if (!confirm('Delete all chats?')) return;
+  history = []; store.set('bodam_history', []); newChat(); refreshSummaries(); toast('Chats deleted');
+};
+
+// look & feel
+$('themes').innerHTML = Object.entries(THEMES).map(([k, t]) =>
+  `<button class="theme" data-th="${k}"><i style="background:${t.acc}"></i>${k}</button>`).join('');
+function markTheme() { document.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', b.dataset.th === S.theme)); }
+document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => {
+  S.theme = b.dataset.th; store.set('bodam_settings', S); applyTheme(); markTheme(); refreshSummaries();
+});
+
+// permissions
+async function checkMic() {
+  let st = 'prompt';
+  try { st = (await navigator.permissions.query({ name: 'microphone' })).state; } catch {}
+  const map = { granted: ['Allowed', 'ok', 'Bodam can hear you'], denied: ['Blocked', 'warn', 'Blocked in browser settings'], prompt: ['Ask', 'warn', 'Tap to allow'] };
+  const [b, c, t] = map[st] || map.prompt;
+  $('micBadge').textContent = b; $('micBadge').className = 'badge ' + c; $('micState').textContent = t;
+  $('bMic').textContent = b; $('bMic').className = 'badge ' + c;
+}
+$('permMic').onclick = async () => {
+  try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }); s.getTracks().forEach(t => t.stop()); toast('Microphone allowed'); }
+  catch { toast('Microphone is blocked. Allow it from the lock icon in Chrome.'); }
+  checkMic();
+};
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('installState').textContent = 'Ready to install'; });
+$('permInstall').onclick = async () => {
+  if (installEvt) { installEvt.prompt(); installEvt = null; return; }
+  toast('In Chrome menu, tap "Add to Home screen"');
+};
+
+// privacy
+$('whatStored').onclick = () => {
+  const size = k => { try { return ((localStorage.getItem(k) || '').length / 1024).toFixed(1) + ' KB'; } catch { return '-'; } };
+  $('storedInfo').innerHTML =
+    `<b>On this phone (browser storage)</b>\n- Settings and API key: ${size('bodam_settings')}\n- Chats: ${size('bodam_history')}\n- Memory: ${size('bodam_memory')}\n- Developer projects: ${size('bodam_projects')}\n\n` +
+    `<b>Sent to Groq to get a reply</b>\n- Your messages and recent chat\n- Voice clips (turned into text)\n- Images you ask about\n\nNothing is sent to IK Technology.`;
+  $('storedInfo').classList.toggle('hide');
+};
+$('clearAllData').onclick = () => {
+  if (!confirm('Erase all Bodam data on this phone (key, chats, memory, projects, settings)?')) return;
+  try { Object.keys(localStorage).filter(k => k.startsWith('bodam_')).forEach(k => localStorage.removeItem(k)); } catch {}
+  location.reload();
+};
+
+// profile photo
+$('avPick').onclick = $('avBig').onclick = () => $('avFile').click();
+$('avFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { S.avatar = await loadImage(f, 240); store.set('bodam_settings', S); renderAvatar(); toast('Photo updated'); }
+  catch (err) { toast(err.message); }
+};
+$('avReset').onclick = () => { delete S.avatar; store.set('bodam_settings', S); renderAvatar(); };
+
+applyTheme(); markTheme();
 
 // ---------- start ----------
 function sendFrom(inp) { const t = inp.value; inp.value = ''; handle(t); }
